@@ -1,0 +1,2216 @@
+{\rtf1\ansi\ansicpg1251\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="ru">\
+<head>\
+<meta charset="UTF-8">\
+<meta name="viewport" content="width=device-width, initial-scale=1.0">\
+<title>\uc0\u1055 \u1088 \u1086 \u1092 \u1080 \u1083 \u1100  \u1043 \u1053 \u1041  \'b7 \u1043 \u1054 \u1057 \u1058  \u1056  2.104-2023 \'b7 \u1057 \u1055  341</title>\
+<style>\
+  :root \{\
+    --bg:#4a4f56; --paper:#fff;\
+    --c-primary:#2563eb; --c-primary-dark:#1e40af; --c-primary-light:#dbeafe;\
+    --c-success:#16a34a; --c-success-dark:#15803d; --c-success-light:#dcfce7;\
+    --c-warn:#ea580c; --c-warn-dark:#c2410c; --c-warn-light:#ffedd5;\
+    --c-danger:#dc2626; --c-danger-dark:#b91c1c; --c-danger-light:#fee2e2;\
+    --c-purple:#7c3aed; --c-purple-light:#ede9fe;\
+    --c-pink:#db2777; --c-pink-light:#fce7f3;\
+    --c-text:#1f2937; --c-text-dim:#6b7280; --c-border:#d1d5db;\
+    --c-sidebar:#f9fafb; --c-sidebar-dark:#111827;\
+    --radius:6px; --radius-sm:4px;\
+    --shadow-lg:0 10px 30px rgba(0,0,0,.15);\
+    --transition:160ms ease;\
+  \}\
+  *\{box-sizing:border-box\}\
+  html,body\{margin:0;height:100vh;overflow:hidden\}\
+  body\{font-family:'GOST type A','ISOCPEUR','Inter','Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--c-text);font-size:12px;display:flex\}\
+\
+  /* SIDEBAR */\
+  .sidebar\{width:340px;background:var(--c-sidebar);border-right:1px solid var(--c-border);display:flex;flex-direction:column;transition:width var(--transition),transform var(--transition);z-index:100;box-shadow:2px 0 8px rgba(0,0,0,.06)\}\
+  .sidebar.collapsed\{width:0;transform:translateX(-100%);border:none\}\
+  .sidebar-header\{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--c-sidebar-dark);color:#fff;border-bottom:1px solid #0f172a\}\
+  .sidebar-header h2\{font-size:12px;margin:0;font-weight:600\}\
+  .sidebar-header .icon-btn\{background:transparent;border:1px solid rgba(255,255,255,.2);color:#fff;width:24px;height:24px;border-radius:4px;cursor:pointer;display:grid;place-items:center;font-size:13px\}\
+  .sidebar-header .icon-btn:hover\{background:rgba(255,255,255,.1)\}\
+  .sidebar-body\{flex:1;overflow-y:auto;padding:10px 12px\}\
+\
+  /* SECTIONS */\
+  .section\{margin-bottom:8px;border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;background:#fff\}\
+  .section-head\{padding:8px 10px;font-weight:600;font-size:11px;text-transform:uppercase;color:var(--c-text-dim);background:#f3f4f6;cursor:pointer;user-select:none;display:flex;justify-content:space-between;align-items:center\}\
+  .section-head:hover\{background:#e5e7eb\}\
+  .section-head .arrow\{font-size:10px;transition:transform var(--transition)\}\
+  .section.open .section-head .arrow\{transform:rotate(90deg)\}\
+  .section-body\{display:none;padding:8px 10px\}\
+  .section.open .section-body\{display:block\}\
+  .section.accent-blue .section-head\{background:var(--c-primary-light);color:var(--c-primary-dark)\}\
+  .section.accent-green .section-head\{background:var(--c-success-light);color:var(--c-success-dark)\}\
+  .section.accent-purple .section-head\{background:var(--c-purple-light);color:var(--c-purple)\}\
+  .section.accent-orange .section-head\{background:var(--c-warn-light);color:var(--c-warn-dark)\}\
+  .section.accent-pink .section-head\{background:var(--c-pink-light);color:var(--c-pink)\}\
+\
+  /* FORM */\
+  .field\{display:flex;align-items:center;gap:8px;margin-bottom:6px\}\
+  .field label\{flex:1;font-size:11px;color:var(--c-text-dim)\}\
+  .field input,.field select\{padding:5px 7px;border:1px solid var(--c-border);border-radius:var(--radius-sm);font-family:'JetBrains Mono',Consolas,monospace;font-size:11px;width:110px;background:#fff;color:var(--c-text)\}\
+  .field input[type="text"]\{width:100%\}\
+  .field input:focus,.field select:focus\{outline:none;border-color:var(--c-primary);box-shadow:0 0 0 3px var(--c-primary-light)\}\
+  .field .input-group\{display:flex;gap:2px\}\
+  .field .input-group input\{width:34px\}\
+  .field .hint\{font-size:9.5px;color:var(--c-text-dim);margin-top:2px;font-style:italic\}\
+\
+  .btn\{width:100%;padding:8px 12px;cursor:pointer;background:var(--c-primary);color:#fff;border:none;font-weight:600;font-size:12px;border-radius:var(--radius);transition:background var(--transition),transform var(--transition)\}\
+  .btn:hover\{background:var(--c-primary-dark)\}\
+  .btn:active\{transform:translateY(1px)\}\
+  .btn-success\{background:var(--c-success)\}\
+  .btn-success:hover\{background:var(--c-success-dark)\}\
+  .btn-ghost\{background:#fff;color:var(--c-text);border:1px solid var(--c-border)\}\
+  .btn-ghost:hover\{background:#f3f4f6\}\
+  .btn-sm\{padding:5px 8px;font-size:11px\}\
+  .btn-row\{display:flex;gap:6px;margin-top:6px\}\
+  .btn-row .btn\{flex:1\}\
+\
+  .icon-btn\{width:26px;height:26px;padding:0;display:inline-grid;place-items:center;background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-sm);cursor:pointer;font-size:12px\}\
+  .icon-btn:hover\{background:#f3f4f6\}\
+  .icon-btn.danger\{color:var(--c-danger);border-color:#fca5a5\}\
+  .icon-btn.danger:hover\{background:var(--c-danger-light)\}\
+\
+  table.mini-table\{width:100%;border-collapse:collapse;font-size:10.5px;background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-sm);overflow:hidden;margin-bottom:6px\}\
+  table.mini-table th,table.mini-table td\{border-bottom:1px solid #e5e7eb;padding:3px 4px;text-align:center\}\
+  table.mini-table th\{background:#f9fafb;font-weight:600;color:var(--c-text-dim)\}\
+  table.mini-table input,table.mini-table select\{width:100%;border:1px solid transparent;background:transparent;text-align:center;font-family:'JetBrains Mono',Consolas,monospace;font-size:10px;padding:2px 3px;border-radius:3px;color:var(--c-text)\}\
+  table.mini-table input:focus,table.mini-table select:focus\{outline:none;border-color:var(--c-primary);background:#fff\}\
+  table.mini-table tr:hover td\{background:#f9fafb\}\
+\
+  .rods-grid\{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:6px\}\
+  .rod-box\{background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-sm);padding:3px\}\
+  .rod-box label\{font-size:9px;color:var(--c-text-dim);font-weight:600;display:block;margin-bottom:2px\}\
+  .rod-box input\{width:100%;border:1px solid transparent;text-align:center;font-family:'JetBrains Mono',Consolas,monospace;font-size:11px;padding:2px;border-radius:3px\}\
+  .rod-box input:focus\{outline:none;border-color:var(--c-primary)\}\
+\
+  .toggle\{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:var(--radius-sm);border:1px solid var(--c-border);margin-bottom:6px;cursor:pointer;background:#fff;transition:all var(--transition)\}\
+  .toggle:hover\{background:#f9fafb\}\
+  .toggle input[type="checkbox"]\{width:16px;height:16px;cursor:pointer;margin:0\}\
+  .toggle label\{flex:1;cursor:pointer;font-size:11px;font-weight:500\}\
+  .toggle.active\{border-color:var(--c-primary);background:var(--c-primary-light)\}\
+  .toggle.ground.active\{border-color:var(--c-warn);background:var(--c-warn-light)\}\
+  .toggle.ruler.active\{border-color:var(--c-pink);background:var(--c-pink-light)\}\
+\
+  .zoom-control\{display:flex;align-items:center;gap:6px;padding:6px;background:#fff;border:1px solid var(--c-border);border-radius:var(--radius-sm);margin-bottom:6px\}\
+  .zoom-control button\{width:26px;height:26px;border:1px solid var(--c-border);background:#fff;border-radius:var(--radius-sm);cursor:pointer;font-weight:700;font-size:13px;line-height:1\}\
+  .zoom-control button:hover\{background:#f3f4f6\}\
+  .zoom-control input[type="range"]\{flex:1;cursor:pointer;accent-color:var(--c-primary)\}\
+  .zoom-display\{min-width:42px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700;color:var(--c-primary);font-size:11px\}\
+\
+  .calc-result\{background:var(--c-primary-light);border:1px solid #93c5fd;border-radius:var(--radius-sm);padding:6px 8px;font-size:10.5px;margin-top:6px\}\
+  .calc-result .row\{display:flex;justify-content:space-between;padding:1px 0\}\
+  .calc-result .val\{font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--c-primary-dark)\}\
+  .calc-result .norm\{color:var(--c-text-dim);font-size:9.5px;margin-top:3px\}\
+\
+  .stats-panel\{background:linear-gradient(135deg,#f0f9ff 0%,#f5f3ff 100%);border:1px solid #c7d2fe;border-radius:var(--radius-sm);padding:8px 10px;font-size:10.5px;margin-bottom:8px\}\
+  .stats-panel .stat-row\{display:flex;justify-content:space-between;padding:2px 0\}\
+  .stats-panel .stat-row .stat-label\{color:var(--c-text-dim)\}\
+  .stats-panel .stat-row .stat-value\{font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--c-primary-dark)\}\
+  .stats-panel .stat-row.warn .stat-value\{color:var(--c-danger)\}\
+\
+  #autoInfo\{display:none;margin-top:6px;padding:8px;background:var(--c-success-light);border:1px solid #86efac;border-radius:var(--radius-sm);font-size:10.5px;white-space:pre-wrap;line-height:1.5;color:var(--c-success-dark);max-height:320px;overflow-y:auto\}\
+  #autoInfo.has-warnings\{background:var(--c-warn-light);border-color:#fdba74;color:var(--c-warn-dark)\}\
+  #autoInfo.has-errors\{background:var(--c-danger-light);border-color:#fca5a5;color:var(--c-danger-dark)\}\
+\
+  /* DIAGNOSTICS */\
+  .diag-panel\{background:#fef3c7;border:1px solid #f59e0b;border-radius:var(--radius-sm);padding:8px 10px;font-size:10.5px;margin-top:6px;line-height:1.45\}\
+  .diag-panel.error\{background:var(--c-danger-light);border-color:var(--c-danger)\}\
+  .diag-panel.ok\{background:var(--c-success-light);border-color:var(--c-success)\}\
+  .diag-panel .diag-title\{font-weight:700;margin-bottom:4px;display:flex;justify-content:space-between;align-items:center\}\
+  .diag-panel .diag-item\{padding:2px 0 2px 14px;position:relative\}\
+  .diag-panel .diag-item::before\{content:'\'95';position:absolute;left:4px;color:inherit;font-weight:700\}\
+  .diag-panel .diag-action\{margin-top:6px;padding:4px 8px;background:rgba(0,0,0,.08);border-radius:3px;font-size:10px\}\
+\
+  .workspace\{flex:1;overflow:auto;position:relative;display:flex;flex-direction:column;background:var(--bg)\}\
+  .toolbar\{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;padding:8px 14px;background:rgba(17,24,39,.92);color:#fff;border-bottom:1px solid #0f172a;flex-wrap:wrap;backdrop-filter:blur(6px)\}\
+  .toolbar .tool-btn\{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;font-size:11px;font-weight:500;color:#e5e7eb;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:4px;cursor:pointer;transition:all var(--transition)\}\
+  .toolbar .tool-btn:hover\{background:rgba(255,255,255,.14);color:#fff\}\
+  .toolbar .divider\{width:1px;height:20px;background:rgba(255,255,255,.15);margin:0 4px\}\
+  .toolbar .mode-hint\{color:#9ca3af;font-size:11px;margin-left:auto\}\
+\
+  .canvas-wrap\{flex:1;padding:20px;display:flex;justify-content:center;align-items:flex-start\}\
+  .drawing-sheet\{background:var(--paper);box-shadow:var(--shadow-lg);display:inline-block;min-width:420mm;min-height:297mm\}\
+  .gost-frame\{position:relative;border:2px solid #000;padding:5mm 5mm 5mm 20mm;min-height:297mm;background:#fff;box-sizing:border-box\}\
+  canvas\{display:block\}\
+\
+  .title-block\{text-align:center;border-bottom:1.5px solid #000;padding-bottom:4px;margin-bottom:6px\}\
+  .title-block .title-main\{font-size:16px;font-weight:700;letter-spacing:2px\}\
+  .title-block .title-sub\{font-size:10px;color:#374151;margin-top:2px\}\
+  .profile-table\{border-collapse:collapse;margin-top:0;table-layout:fixed;width:100%\}\
+  .profile-table th,.profile-table td\{border:0.5px solid #000;text-align:center;font-size:11px;padding:3px 2px;font-weight:normal;overflow:hidden\}\
+  .profile-table .row-title\{text-align:left;padding-left:8px;width:180px;background:#f9fafb\}\
+  .profile-table .merged-cell\{text-align:center;font-size:12px;font-weight:700;letter-spacing:0.5px\}\
+  .legend-block\{border:0.5px solid #000;padding:4px 10px;margin-top:6px;font-size:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:2px 20px;background:#fafafa\}\
+  .legend-item\{display:flex;align-items:center;gap:6px\}\
+  .legend-swatch\{width:30px;height:0;border-top-width:2px;border-top-style:solid;border-top-color:#000;display:inline-block;flex-shrink:0\}\
+  .notes-block\{border:0.5px solid #000;padding:4px 10px;margin-top:4px;font-size:10px;line-height:1.3\}\
+  .notes-block b\{font-size:11px;display:block;margin-bottom:1px\}\
+  .notes-block ol\{margin:0 0 0 16px;padding:0\}\
+  .notes-block ol li\{margin-bottom:1px\}\
+\
+  .gost-stamp\{border-collapse:collapse;width:185mm;height:55mm;table-layout:fixed;font-size:8pt;line-height:1.15;margin-left:auto;margin-top:8px;background:#fff\}\
+  .gost-stamp td\{border:0.5px solid #000;padding:1px 2px;vertical-align:middle;overflow:hidden;text-align:center\}\
+  .gost-stamp .stamp-title\{font-size:12pt;font-weight:700;letter-spacing:1px\}\
+  .gost-stamp .stamp-small\{font-size:7pt\}\
+  .gost-stamp .stamp-org\{text-align:left;padding-left:3mm;font-size:8pt;font-weight:700\}\
+  .gost-stamp .stamp-label\{text-align:left;padding-left:2mm;font-size:8pt\}\
+  .gost-stamp .row-h\{height:5mm\}\
+  .gost-stamp [contenteditable="true"]\{cursor:text;outline:none;min-width:8px;transition:background var(--transition)\}\
+  .gost-stamp [contenteditable="true"]:hover\{background:#fef3c7\}\
+  .gost-stamp [contenteditable="true"]:focus\{background:#fef9c3;outline:1px dashed #f59e0b;outline-offset:-2px\}\
+  .gost-stamp [contenteditable="true"]:empty::before\{content:'\'97';color:#d1d5db\}\
+\
+  .popup\{position:fixed;background:#fff;border:2px solid var(--c-warn);border-radius:var(--radius);padding:10px 12px;box-shadow:var(--shadow-lg);z-index:1000;font-size:11px;display:none;flex-direction:column;gap:6px;min-width:240px\}\
+  .popup.open\{display:flex\}\
+  .popup-title\{font-weight:700;color:var(--c-warn-dark);font-size:12px;display:flex;justify-content:space-between;align-items:center;margin-bottom:2px\}\
+  .popup-title .hint\{font-weight:normal;font-size:10px;color:var(--c-text-dim)\}\
+  .popup label\{display:flex;justify-content:space-between;align-items:center;gap:8px\}\
+  .popup input\{width:110px;padding:4px 6px;border:1px solid var(--c-border);font-family:'JetBrains Mono',monospace;border-radius:var(--radius-sm);font-size:11px\}\
+  .popup input:focus\{outline:none;border-color:var(--c-warn);box-shadow:0 0 0 3px var(--c-warn-light)\}\
+  .popup-actions\{display:flex;gap:5px;margin-top:4px\}\
+  .popup-actions button\{flex:1;padding:6px;border-radius:var(--radius-sm);cursor:pointer;font-weight:600;font-size:11px;border:none\}\
+  .popup-actions .ok\{background:var(--c-warn);color:#fff\}\
+  .popup-actions .cancel\{background:#f3f4f6;color:var(--c-text);border:1px solid var(--c-border)\}\
+\
+  .status-bar\{position:fixed;bottom:0;left:0;right:0;z-index:90;background:rgba(17,24,39,.95);color:#d1d5db;font-size:11px;padding:4px 12px;display:flex;align-items:center;gap:16px;border-top:1px solid #0f172a;backdrop-filter:blur(6px)\}\
+  .status-bar .status-item\{display:inline-flex;align-items:center;gap:4px\}\
+  .status-bar .dot\{width:6px;height:6px;border-radius:50%;background:var(--c-success)\}\
+  .status-bar .dot.warn\{background:var(--c-warn)\}\
+  .status-bar .dot.danger\{background:var(--c-danger)\}\
+  .status-bar .spacer\{flex:1\}\
+\
+  .loading\{position:fixed;inset:0;z-index:500;background:rgba(17,24,39,.35);display:none;align-items:center;justify-content:center;backdrop-filter:blur(2px)\}\
+  .loading.active\{display:flex\}\
+  .loading::after\{content:'';width:40px;height:40px;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .8s linear infinite\}\
+  @keyframes spin\{to\{transform:rotate(360deg)\}\}\
+\
+  .progress\{position:fixed;top:0;left:0;right:0;height:3px;background:transparent;z-index:1000;display:none\}\
+  .progress.active\{display:block\}\
+  .progress-bar\{height:100%;background:linear-gradient(90deg,var(--c-primary),var(--c-success));width:0%;transition:width .2s\}\
+\
+  @media print \{\
+    @page\{size:A3 landscape;margin:5mm\}\
+    body\{background:#fff;display:block;height:auto;overflow:visible\}\
+    .sidebar,.status-bar,.toolbar,.loading,.popup,.progress\{display:none!important\}\
+    .workspace\{padding:0;overflow:visible;background:#fff\}\
+    .canvas-wrap\{padding:0;display:block\}\
+    .drawing-sheet\{box-shadow:none;min-width:0;margin:0 auto\}\
+    .gost-frame\{padding:5mm 5mm 5mm 20mm;min-height:auto\}\
+    canvas\{max-width:100%;height:auto!important\}\
+    .gost-stamp [contenteditable="true"]:focus\{background:transparent;outline:none\}\
+    .gost-stamp [contenteditable="true"]:hover\{background:transparent\}\
+    .gost-stamp [contenteditable="true"]:empty::before\{content:''\}\
+  \}\
+</style>\
+</head>\
+<body>\
+\
+<aside class="sidebar" id="sidebar">\
+  <div class="sidebar-header">\
+    <h2>\uc0\u9881 \u65039  \u1055 \u1088 \u1086 \u1092 \u1080 \u1083 \u1100  \u1043 \u1053 \u1041  \'b7 \u1057 \u1055  341</h2>\
+    <button class="icon-btn" onclick="UI.toggleSidebar()" title="\uc0\u1057 \u1074 \u1077 \u1088 \u1085 \u1091 \u1090 \u1100  \u1087 \u1072 \u1085 \u1077 \u1083 \u1100 ">\u9664 </button>\
+  </div>\
+  <div class="sidebar-body">\
+    <div class="stats-panel" id="statsPanel">\
+      <div class="stat-row"><span class="stat-label">\uc0\u1044 \u1083 \u1080 \u1085 \u1072  \u1087 \u1077 \u1088 \u1077 \u1093 \u1086 \u1076 \u1072 :</span><span class="stat-value" id="statLength">\'97</span></div>\
+      <div class="stat-row"><span class="stat-label">\uc0\u1052 \u1072 \u1082 \u1089 . \u1075 \u1083 \u1091 \u1073 \u1080 \u1085 \u1072  \u1086 \u1089 \u1080 :</span><span class="stat-value" id="statDepth">\'97</span></div>\
+      <div class="stat-row"><span class="stat-label">\uc0\u1052 \u1080 \u1085 . \u1079 \u1072 \u1079 \u1086 \u1088  \u1076 \u1086  \u1082 \u1086 \u1084 \u1084 .:</span><span class="stat-value" id="statClearance">\'97</span></div>\
+      <div class="stat-row"><span class="stat-label">\uc0\u945  \u1074 \u1093 \u1086 \u1076 \u1072 :</span><span class="stat-value" id="statAlphaIn">\'97</span></div>\
+      <div class="stat-row"><span class="stat-label">\uc0\u945  \u1074 \u1099 \u1093 \u1086 \u1076 \u1072 :</span><span class="stat-value" id="statAlphaOut">\'97</span></div>\
+      <div class="stat-row"><span class="stat-label">\uc0\u1052 \u1072 \u1082 \u1089 . \u1080 \u1079 \u1075 \u1080 \u1073 :</span><span class="stat-value" id="statMaxBend">\'97</span></div>\
+      <div class="stat-row"><span class="stat-label">\uc0\u1050 \u1086 \u1084 \u1084 \u1091 \u1085 \u1080 \u1082 \u1072 \u1094 \u1080 \u1081 :</span><span class="stat-value" id="statUtils">\'97</span></div>\
+      <div class="stat-row"><span class="stat-label">\uc0\u1064 \u1090 \u1072 \u1085 \u1075 :</span><span class="stat-value" id="statRods">\'97</span></div>\
+    </div>\
+\
+    <div class="section open accent-blue">\
+      <div class="section-head" onclick="UI.toggleSection(this)">\uc0\u1054 \u1089 \u1085 \u1086 \u1074 \u1085 \u1099 \u1077  \u1087 \u1072 \u1088 \u1072 \u1084 \u1077 \u1090 \u1088 \u1099  <span class="arrow">\u9654 </span></div>\
+      <div class="section-body">\
+        <div class="field"><label title="\uc0\u1055 \u1086 \u1083 \u1085 \u1072 \u1103  \u1076 \u1083 \u1080 \u1085 \u1072  \u1087 \u1077 \u1088 \u1077 \u1093 \u1086 \u1076 \u1072  \u1087 \u1086  \u1089 \u1090 \u1074 \u1086 \u1088 \u1077 \u1085 \u1080 \u1102 ">\u1054 \u1073 \u1097 \u1072 \u1103  \u1076 \u1083 \u1080 \u1085 \u1072 , \u1084 </label><input type="number" id="totalLength" value="105.5" step="0.1"></div>\
+        <div class="field"><label title="\uc0\u1057 \u1090 \u1072 \u1085 \u1076 \u1072 \u1088 \u1090 \u1085 \u1072 \u1103  \u1076 \u1083 \u1080 \u1085 \u1072  \u1073 \u1091 \u1088 \u1086 \u1074 \u1086 \u1081  \u1096 \u1090 \u1072 \u1085 \u1075 \u1080 ">\u1044 \u1083 \u1080 \u1085 \u1072  \u1096 \u1090 \u1072 \u1085 \u1075 \u1080 , \u1084 </label><input type="number" id="rodLen" value="3.0" step="0.1"></div>\
+        <div class="field"><label>\uc0\u1055 \u1088 \u1080 \u1103 \u1084 \u1082 \u1080  \u1044 \'d7\u1064 \'d7\u1043 , \u1084 </label>\
+          <div class="input-group">\
+            <input type="number" id="pitL" value="1.5" step="0.1">\
+            <input type="number" id="pitW" value="1.5" step="0.1">\
+            <input type="number" id="pitD" value="1.5" step="0.1">\
+          </div>\
+        </div>\
+        <div class="field"><label title="\uc0\u1047 \u1072 \u1075 \u1083 \u1091 \u1073 \u1083 \u1077 \u1085 \u1080 \u1077  \u1074 \u1093 \u1086 \u1076 \u1072  \u1082 \u1072 \u1082  % \u1086 \u1090  \u1075 \u1083 \u1091 \u1073 \u1080 \u1085 \u1099  \u1087 \u1088 \u1080 \u1103 \u1084 \u1082 \u1072 ">\u1047 \u1072 \u1075 \u1083 \u1091 \u1073 \u1083 \u1077 \u1085 \u1080 \u1077  \u1074 \u1093 \u1086 \u1076 \u1072 , %</label><input type="number" id="startDepthPct" value="100" min="0" max="100" step="1"></div>\
+        <div class="field"><label>\uc0\u1045 \u1076 \u1080 \u1085 \u1080 \u1094 \u1099  \u1091 \u1082 \u1083 \u1086 \u1085 \u1072 </label>\
+          <select id="slopeUnit"><option value="pct">\uc0\u1055 \u1088 \u1086 \u1094 \u1077 \u1085 \u1090 \u1099  (%)</option><option value="deg">\u1043 \u1088 \u1072 \u1076 \u1091 \u1089 \u1099  (\'b0)</option></select>\
+        </div>\
+        <div class="field"><label>\uc0\u1054 \u1073 \u1086 \u1079 \u1085 \u1072 \u1095 \u1077 \u1085 \u1080 \u1077  \u1090 \u1088 \u1091 \u1073 \u1099 </label><input type="text" id="pipeDesc" value="\u1055 \u1069  100 SDR11 110\u1093 10"></div>\
+      </div>\
+    </div>\
+\
+    <div class="section accent-purple">\
+      <div class="section-head" onclick="UI.toggleSection(this)">\uc0\u1054 \u1092 \u1086 \u1088 \u1084 \u1083 \u1077 \u1085 \u1080 \u1077  \u1087 \u1086  \u1045 \u1057 \u1050 \u1044  <span class="arrow">\u9654 </span></div>\
+      <div class="section-body">\
+        <div class="field"><label title="\uc0\u1052 \u1072 \u1089 \u1096 \u1090 \u1072 \u1073  \u1087 \u1086  \u1043 \u1054 \u1057 \u1058  2.302">\u1052 \u1072 \u1089 \u1096 \u1090 \u1072 \u1073 </label>\
+          <select id="gostScale">\
+            <option value="100" selected>1:100</option>\
+            <option value="200">1:200</option>\
+            <option value="500">1:500</option>\
+          </select>\
+        </div>\
+        <div class="field"><label>\uc0\u1060 \u1086 \u1088 \u1084 \u1072 \u1090  \u1083 \u1080 \u1089 \u1090 \u1072 </label>\
+          <select id="gostFormat">\
+            <option value="A3" selected>\uc0\u1040 3 (420\'d7297)</option>\
+            <option value="A2">\uc0\u1040 2 (594\'d7420)</option>\
+            <option value="A1">\uc0\u1040 1 (841\'d7594)</option>\
+          </select>\
+        </div>\
+        <div class="field"><label>\uc0\u1054 \u1088 \u1075 \u1072 \u1085 \u1080 \u1079 \u1072 \u1094 \u1080 \u1103 </label><input type="text" id="orgName" value="\u1054 \u1054 \u1054  \'ab\u1055 \u1088 \u1086 \u1077 \u1082 \u1090 \u1043 \u1053 \u1041 \'bb"></div>\
+        <div class="field"><label>\uc0\u1054 \u1073 \u1098 \u1077 \u1082 \u1090  / \u1096 \u1080 \u1092 \u1088 </label><input type="text" id="objName" value="\u1043 \u1053 \u1041 -2026.01.\u1055 \u1055 "></div>\
+      </div>\
+    </div>\
+\
+    <div class="section accent-blue">\
+      <div class="section-head" onclick="UI.toggleSection(this)">\uc0\u1056 \u1072 \u1089 \u1095 \u1105 \u1090  \u1076 \u1080 \u1072 \u1084 \u1077 \u1090 \u1088 \u1072  (\u1057 \u1055  341) <span class="arrow">\u9654 </span></div>\
+      <div class="section-body">\
+        <div class="field"><label>\uc0\u1050 \u1086 \u1083 -\u1074 \u1086  \u1090 \u1088 \u1091 \u1073 </label>\
+          <select id="pipeCount">\
+            <option value="1">1</option><option value="2">2</option><option value="3">3</option>\
+            <option value="4">4</option><option value="5">5</option><option value="6">6</option>\
+            <option value="7">7</option><option value="8">8</option><option value="9">9</option>\
+          </select>\
+        </div>\
+        <div class="field"><label>\uc0\u1053 \u1072 \u1088 \u1091 \u1078 \u1085 \u1099 \u1081  \'d8, \u1084 \u1084 </label><input type="number" id="pipeOuterD" value="110" step="10"></div>\
+        <div class="field"><label>\uc0\u1058 \u1080 \u1087  \u1075 \u1088 \u1091 \u1085 \u1090 \u1072 </label>\
+          <select id="soilType"><option value="normal">\uc0\u1054 \u1073 \u1099 \u1095 \u1085 \u1099 \u1081  (20\'9650%)</option><option value="hard">\u1058 \u1074 \u1105 \u1088 \u1076 \u1099 \u1081  (\u8805 30%)</option></select>\
+        </div>\
+        <div class="calc-result" id="calcResult"></div>\
+      </div>\
+    </div>\
+\
+    <div class="section">\
+      <div class="section-head" onclick="UI.toggleSection(this)">\uc0\u1052 \u1072 \u1089 \u1096 \u1090 \u1072 \u1073  \u1087 \u1088 \u1086 \u1089 \u1084 \u1086 \u1090 \u1088 \u1072  <span class="arrow">\u9654 </span></div>\
+      <div class="section-body">\
+        <div class="zoom-control">\
+          <button onclick="UI.zoomOut()">\uc0\u8722 </button>\
+          <input type="range" id="zoomSlider" min="40" max="300" value="100" step="10">\
+          <button onclick="UI.zoomIn()">+</button>\
+          <span class="zoom-display" id="zoomDisplay">100%</span>\
+          <button onclick="UI.resetZoom()">\uc0\u8634 </button>\
+        </div>\
+        <div style="font-size:10px;color:var(--c-text-dim)">Ctrl+\uc0\u1082 \u1086 \u1083 \u1077 \u1089 \u1086  \'b7 F \'97 \u1074 \u1087 \u1080 \u1089 \u1072 \u1090 \u1100 </div>\
+      </div>\
+    </div>\
+\
+    <div class="section">\
+      <div class="section-head" onclick="UI.toggleSection(this)">\uc0\u1056 \u1077 \u1078 \u1080 \u1084 \u1099  \u1088 \u1077 \u1076 \u1072 \u1082 \u1090 \u1080 \u1088 \u1086 \u1074 \u1072 \u1085 \u1080 \u1103  <span class="arrow">\u9654 </span></div>\
+      <div class="section-body">\
+        <label class="toggle"><input type="checkbox" id="drawModeCheckbox"><label for="drawModeCheckbox">\uc0\u9999 \u65039  \u1056 \u1080 \u1089 \u1086 \u1074 \u1072 \u1090 \u1100  \u1082 \u1083 \u1080 \u1082 \u1086 \u1084 </label></label>\
+        <label class="toggle ground"><input type="checkbox" id="groundEditCheckbox"><label for="groundEditCheckbox">\uc0\u55356 \u57300 \u65039  \u1056 \u1077 \u1076 \u1072 \u1082 \u1090 \u1080 \u1088 \u1086 \u1074 \u1072 \u1090 \u1100  \u1088 \u1077 \u1083 \u1100 \u1077 \u1092 </label></label>\
+        <label class="toggle ruler"><input type="checkbox" id="rulerCheckbox"><label for="rulerCheckbox">\uc0\u55357 \u56527  \u1051 \u1080 \u1085 \u1077 \u1081 \u1082 \u1072 </label></label>\
+        <div id="rulerDisplay" style="display:none;background:#fff;border:1px solid var(--c-pink);border-radius:var(--radius-sm);padding:6px;margin-top:4px;font-size:11px;font-family:monospace">\
+          <div id="rulerText">\'97</div>\
+          <button class="btn btn-ghost btn-sm" onclick="UI.clearRuler()" style="margin-top:4px">\uc0\u10005  \u1057 \u1073 \u1088 \u1086 \u1089 \u1080 \u1090 \u1100 </button>\
+        </div>\
+      </div>\
+    </div>\
+\
+    <div class="section">\
+      <div class="section-head" onclick="UI.toggleSection(this)">\uc0\u1059 \u1082 \u1083 \u1086 \u1085 \u1099  \u1096 \u1090 \u1072 \u1085 \u1075  <span class="arrow">\u9654 </span></div>\
+      <div class="section-body">\
+        <div class="rods-grid" id="rodsContainer"></div>\
+        <div class="btn-row">\
+          <button class="btn btn-ghost btn-sm" onclick="UI.addRod(0)">+ \uc0\u1044 \u1086 \u1073 \u1072 \u1074 \u1080 \u1090 \u1100 </button>\
+          <button class="btn btn-ghost btn-sm" onclick="UI.removeRod()">\uc0\u8722  \u1059 \u1076 \u1072 \u1083 \u1080 \u1090 \u1100 </button>\
+        </div>\
+      </div>\
+    </div>\
+\
+    <div class="section accent-orange">\
+      <div class="section-head" onclick="UI.toggleSection(this)">\uc0\u1056 \u1077 \u1083 \u1100 \u1077 \u1092  <span class="arrow">\u9654 </span></div>\
+      <div class="section-body">\
+        <table class="mini-table" id="tGround">\
+          <thead><tr><th>X, \uc0\u1084 </th><th>\u1060 \u1072 \u1082 \u1090 .</th><th>\u1055 \u1088 \u1086 \u1077 \u1082 \u1090 .</th><th></th></tr></thead>\
+          <tbody></tbody>\
+        </table>\
+        <button class="btn btn-ghost btn-sm" onclick="UI.addGroundRow()">+ \uc0\u1044 \u1086 \u1073 \u1072 \u1074 \u1080 \u1090 \u1100  \u1090 \u1086 \u1095 \u1082 \u1091 </button>\
+      </div>\
+    </div>\
+\
+    <div class="section accent-orange">\
+      <div class="section-head" onclick="UI.toggleSection(this)">\uc0\u1050 \u1086 \u1084 \u1084 \u1091 \u1085 \u1080 \u1082 \u1072 \u1094 \u1080 \u1080  <span class="arrow">\u9654 </span></div>\
+      <div class="section-body">\
+        <table class="mini-table" id="tUtils">\
+          <thead><tr><th>X</th><th>\uc0\u1058 \u1080 \u1087 </th><th>\u1052 \u1072 \u1090 .</th><th>\'d8</th><th>\u1042 \u1099 \u1089 </th><th>\u1054 \u1090 \u1084 .</th><th>\u1055 \u1088 \u1080 \u1074 .</th><th></th></tr></thead>\
+          <tbody></tbody>\
+        </table>\
+        <button class="btn btn-ghost btn-sm" onclick="UI.addUtilRow(10,'\uc0\u1058 \u1077 \u1087 \u1083 \u1086 \u1089 \u1077 \u1090 \u1100 ','\u1082 \u1072 \u1085 \u1072 \u1083 ',1900,1500,132.0,'bottom')">+ \u1044 \u1086 \u1073 \u1072 \u1074 \u1080 \u1090 \u1100 </button>\
+      </div>\
+    </div>\
+\
+    <div class="section accent-green">\
+      <div class="section-head" onclick="UI.toggleSection(this)">\uc0\u55357 \u56960  \u1040 \u1074 \u1090 \u1086 \u1087 \u1086 \u1089 \u1090 \u1088 \u1086 \u1077 \u1085 \u1080 \u1077  (\u1057 \u1055  341) <span class="arrow">\u9654 </span></div>\
+      <div class="section-body">\
+        <label class="toggle" style="margin-bottom:6px">\
+          <input type="checkbox" id="autoOptimize" checked>\
+          <label for="autoOptimize">\uc0\u9881 \u65039  \u1040 \u1074 \u1090 \u1086 -\u1074 \u1099 \u1073 \u1086 \u1088  \u1087 \u1072 \u1088 \u1072 \u1084 \u1077 \u1090 \u1088 \u1086 \u1074 </label>\
+        </label>\
+        <div id="autoManualGroup">\
+          <div class="field"><label title="\uc0\u1053 \u1086 \u1088 \u1084 \u1072 \u1090 \u1080 \u1074 \u1085 \u1086 \u1077  \u1088 \u1072 \u1089 \u1089 \u1090 \u1086 \u1103 \u1085 \u1080 \u1077  \u1086 \u1090  \u1074 \u1077 \u1088 \u1093 \u1072  \u1089 \u1082 \u1074 \u1072 \u1078 \u1080 \u1085 \u1099  \u1076 \u1086  \u1082 \u1086 \u1084 \u1084 \u1091 \u1085 \u1080 \u1082 \u1072 \u1094 \u1080 \u1080  (\u1057 \u1055  341, \u1087 . 8.6.5)">\u1053 \u1086 \u1088 \u1084 . \u1079 \u1072 \u1079 \u1086 \u1088 , \u1084 </label><input type="number" id="autoClearance" value="1.5" step="0.1" min="0.5"></div>\
+          <div class="field"><label title="\uc0\u1052 \u1072 \u1082 \u1089 \u1080 \u1084 \u1072 \u1083 \u1100 \u1085 \u1099 \u1081  \u1091 \u1075 \u1086 \u1083  \u1085 \u1072 \u1082 \u1083 \u1086 \u1085 \u1072  \u1096 \u1090 \u1072 \u1085 \u1075  \u1087 \u1088 \u1080  \u1073 \u1091 \u1088 \u1077 \u1085 \u1080 \u1080 ">\u1052 \u1072 \u1082 \u1089 . \u1091 \u1082 \u1083 \u1086 \u1085 , \'b0</label><input type="number" id="autoMaxSlope" value="12" step="1" min="1" max="45"></div>\
+        </div>\
+        <label class="toggle" style="margin-bottom:6px">\
+          <input type="checkbox" id="autoSnapLast" checked>\
+          <label for="autoSnapLast">\uc0\u55356 \u57263  \u1055 \u1086 \u1089 \u1083 \u1077 \u1076 \u1085 \u1103 \u1103  \u1096 \u1090 \u1072 \u1085 \u1075 \u1072  \u8594  \u1094 \u1077 \u1085 \u1090 \u1088  \u1087 \u1088 \u1080 \u1105 \u1084 \u1085 \u1086 \u1075 \u1086  \u1087 \u1088 \u1080 \u1103 \u1084 \u1082 \u1072 </label>\
+        </label>\
+        <label class="toggle" style="margin-bottom:6px">\
+          <input type="checkbox" id="angleLimitsCheckbox" checked>\
+          <label for="angleLimitsCheckbox">\uc0\u55357 \u56528  \u1054 \u1075 \u1088 \u1072 \u1085 \u1080 \u1095 \u1077 \u1085 \u1080 \u1103  \u1091 \u1075 \u1083 \u1086 \u1074  (24\'b0/33\'b0/5\'b0)</label>\
+        </label>\
+        <button class="btn btn-success" onclick="Actions.autoBuild()">\uc0\u55357 \u56960  \u1055 \u1086 \u1089 \u1090 \u1088 \u1086 \u1080 \u1090 \u1100  \u1072 \u1074 \u1090 \u1086 \u1084 \u1072 \u1090 \u1080 \u1095 \u1077 \u1089 \u1082 \u1080 </button>\
+        <div id="autoInfo"></div>\
+        <div id="diagPanel" class="diag-panel" style="display:none"></div>\
+      </div>\
+    </div>\
+\
+    <div class="section">\
+      <div class="section-head" onclick="UI.toggleSection(this)">\uc0\u55357 \u56510  \u1060 \u1072 \u1081 \u1083  <span class="arrow">\u9654 </span></div>\
+      <div class="section-body">\
+        <div class="btn-row">\
+          <button class="btn btn-ghost btn-sm" onclick="IO.saveProject()">\uc0\u55357 \u56510  \u1057 \u1086 \u1093 \u1088 \u1072 \u1085 \u1080 \u1090 \u1100 </button>\
+          <button class="btn btn-ghost btn-sm" onclick="IO.loadProject()">\uc0\u55357 \u56514  \u1054 \u1090 \u1082 \u1088 \u1099 \u1090 \u1100 </button>\
+        </div>\
+        <div class="btn-row">\
+          <button class="btn btn-ghost btn-sm" onclick="window.print()">\uc0\u55357 \u56516  PDF</button>\
+          <button class="btn btn-ghost btn-sm" onclick="IO.exportDXF()">\uc0\u55357 \u56528  DXF</button>\
+          <button class="btn btn-ghost btn-sm" onclick="IO.exportPNG()">\uc0\u55357 \u56764  PNG</button>\
+        </div>\
+      </div>\
+    </div>\
+  </div>\
+</aside>\
+\
+<main class="workspace">\
+  <div class="toolbar">\
+    <button class="tool-btn" onclick="UI.toggleSidebar()">\uc0\u9776 </button>\
+    <div class="divider"></div>\
+    <button class="tool-btn" onclick="Actions.autoBuild()">\uc0\u55357 \u56960  \u1040 \u1074 \u1090 \u1086 </button>\
+    <button class="tool-btn" onclick="Actions.build()">\uc0\u55357 \u56580  \u1054 \u1073 \u1085 \u1086 \u1074 \u1080 \u1090 \u1100 </button>\
+    <button class="tool-btn" onclick="Actions.undo()">\uc0\u8630 </button>\
+    <button class="tool-btn" onclick="Actions.redo()">\uc0\u8631 </button>\
+    <div class="divider"></div>\
+    <button class="tool-btn" onclick="UI.setZoom(1)">100%</button>\
+    <button class="tool-btn" onclick="UI.zoomFit()">\uc0\u10530  \u1042 \u1087 \u1080 \u1089 \u1072 \u1090 \u1100 </button>\
+    <div class="divider"></div>\
+    <button class="tool-btn" onclick="IO.saveProject()">\uc0\u55357 \u56510 </button>\
+    <button class="tool-btn" onclick="IO.loadProject()">\uc0\u55357 \u56514 </button>\
+    <button class="tool-btn" onclick="window.print()">\uc0\u55357 \u56516  PDF</button>\
+    <button class="tool-btn" onclick="IO.exportDXF()">\uc0\u55357 \u56528  DXF</button>\
+    <span class="mode-hint" id="modeHint">\uc0\u1043 \u1086 \u1090 \u1086 \u1074 </span>\
+  </div>\
+\
+  <div class="canvas-wrap">\
+    <div class="drawing-sheet" id="drawingArea">\
+      <div class="gost-frame">\
+        <div class="title-block">\
+          <div class="title-main">\uc0\u1055 \u1056 \u1054 \u1044 \u1054 \u1051 \u1068 \u1053 \u1067 \u1049  \u1055 \u1056 \u1054 \u1060 \u1048 \u1051 \u1068  \u1058 \u1056 \u1040 \u1057 \u1057 \u1067  \u1043 \u1053 \u1041 </div>\
+          <div class="title-sub">\uc0\u1055 \u1088 \u1086 \u1082 \u1083 \u1072 \u1076 \u1082 \u1072  \u1090 \u1088 \u1091 \u1073 \u1086 \u1087 \u1088 \u1086 \u1074 \u1086 \u1076 \u1072  \u1084 \u1077 \u1090 \u1086 \u1076 \u1086 \u1084  \u1075 \u1086 \u1088 \u1080 \u1079 \u1086 \u1085 \u1090 \u1072 \u1083 \u1100 \u1085 \u1086 -\u1085 \u1072 \u1087 \u1088 \u1072 \u1074 \u1083 \u1077 \u1085 \u1085 \u1086 \u1075 \u1086  \u1073 \u1091 \u1088 \u1077 \u1085 \u1080 \u1103  \'b7 \u1057 \u1055  341.1325800.2017</div>\
+        </div>\
+        <canvas id="c" width="1200" height="650"></canvas>\
+        <table class="profile-table" id="resultTable"></table>\
+        <div class="legend-block">\
+          <div class="legend-item"><span class="legend-swatch" style="border-top-color:#000"></span>\uc0\u1060 \u1072 \u1082 \u1090 \u1080 \u1095 \u1077 \u1089 \u1082 \u1072 \u1103  \u1087 \u1086 \u1074 \u1077 \u1088 \u1093 \u1085 \u1086 \u1089 \u1090 \u1100 </div>\
+          <div class="legend-item"><span class="legend-swatch" style="border-top-color:#cc0000;border-top-style:dashed"></span>\uc0\u1055 \u1088 \u1086 \u1077 \u1082 \u1090 \u1085 \u1072 \u1103  \u1087 \u1086 \u1074 \u1077 \u1088 \u1093 \u1085 \u1086 \u1089 \u1090 \u1100 </div>\
+          <div class="legend-item"><span class="legend-swatch" style="border-top-color:#0055ff"></span>\uc0\u1058 \u1088 \u1091 \u1073 \u1086 \u1087 \u1088 \u1086 \u1074 \u1086 \u1076 </div>\
+          <div class="legend-item"><span class="legend-swatch" style="border-top-color:#0055ff;border-top-style:dashed"></span>\uc0\u1054 \u1089 \u1100  \u1089 \u1082 \u1074 \u1072 \u1078 \u1080 \u1085 \u1099 </div>\
+          <div class="legend-item"><span class="legend-swatch" style="border-top-color:#cc0000;border-top-style:dotted"></span>\uc0\u1055 \u1088 \u1080 \u1103 \u1084 \u1086 \u1082 </div>\
+          <div class="legend-item"><span class="legend-swatch" style="border-top-color:#000;border-top-style:dashed"></span>\uc0\u1050 \u1086 \u1084 \u1084 \u1091 \u1085 \u1080 \u1082 \u1072 \u1094 \u1080 \u1080 </div>\
+        </div>\
+        <div class="notes-block">\
+          <b>\uc0\u1055 \u1088 \u1080 \u1084 \u1077 \u1095 \u1072 \u1085 \u1080 \u1103 :</b>\
+          <ol>\
+            <li>\uc0\u1055 \u1088 \u1086 \u1092 \u1080 \u1083 \u1100  \u1074 \u1099 \u1087 \u1086 \u1083 \u1085 \u1077 \u1085  \u1087 \u1086  \u1057 \u1055  341.1325800.2017, \u1087 . 7.3. \u1056 \u1072 \u1079 \u1084 \u1077 \u1088 \u1099  \u1080  \u1086 \u1090 \u1084 \u1077 \u1090 \u1082 \u1080  \u1074  \u1084 \u1077 \u1090 \u1088 \u1072 \u1093 .</li>\
+            <li>\uc0\u1052 \u1072 \u1089 \u1096 \u1090 \u1072 \u1073  \u1087 \u1088 \u1086 \u1076 \u1086 \u1083 \u1100 \u1085 \u1086 \u1075 \u1086  \u1080  \u1087 \u1086 \u1087 \u1077 \u1088 \u1077 \u1095 \u1085 \u1086 \u1075 \u1086  \u1085 \u1072 \u1087 \u1088 \u1072 \u1074 \u1083 \u1077 \u1085 \u1080 \u1081  \u1086 \u1076 \u1080 \u1085 \u1072 \u1082 \u1086 \u1074  (\u1087 . 7.3.1.1\u1072 ).</li>\
+            <li>\uc0\u1052 \u1080 \u1085 \u1080 \u1084 \u1072 \u1083 \u1100 \u1085 \u1099 \u1081  \u1088 \u1072 \u1076 \u1080 \u1091 \u1089  \u1080 \u1079 \u1075 \u1080 \u1073 \u1072  \'97 \u1057 \u1055  341, \u1087 . 7.3.1.2.</li>\
+            <li>\uc0\u1044 \u1080 \u1072 \u1084 \u1077 \u1090 \u1088  \u1089 \u1082 \u1074 \u1072 \u1078 \u1080 \u1085 \u1099  \'97 \u1057 \u1055  341, \u1090 \u1072 \u1073 \u1083 . 7.2.</li>\
+            <li>\uc0\u1053 \u1086 \u1088 \u1084 \u1072 \u1090 \u1080 \u1074 \u1085 \u1086 \u1077  \u1088 \u1072 \u1089 \u1089 \u1090 \u1086 \u1103 \u1085 \u1080 \u1077  \u1076 \u1086  \u1082 \u1086 \u1084 \u1084 \u1091 \u1085 \u1080 \u1082 \u1072 \u1094 \u1080 \u1081  \'97 \u1085 \u1077  \u1084 \u1077 \u1085 \u1077 \u1077  1,5 \u1084  (\u1087 . 8.6.5).</li>\
+            <li>\uc0\u1052 \u1072 \u1082 \u1089 . \u1091 \u1075 \u1086 \u1083  \u1074 \u1093 \u1086 \u1076 \u1072  24\'b0, \u1074 \u1099 \u1093 \u1086 \u1076 \u1072  33\'b0, \u1080 \u1079 \u1075 \u1080 \u1073  \u1096 \u1090 \u1072 \u1085 \u1075 \u1080  \u8804  5\'b0.</li>\
+            <li>\uc0\u1043 \u1088 \u1072 \u1092 \u1080 \u1095 \u1077 \u1089 \u1082 \u1072 \u1103  \u1095 \u1072 \u1089 \u1090 \u1100  \'97 \u1043 \u1054 \u1057 \u1058  \u1056  2.104-2023, \u1043 \u1054 \u1057 \u1058  2.301, 2.302, 2.303.</li>\
+          </ol>\
+        </div>\
+        <table class="gost-stamp" id="gostStamp">\
+          <colgroup>\
+            <col style="width:7mm"><col style="width:10mm"><col style="width:23mm">\
+            <col style="width:15mm"><col style="width:10mm">\
+            <col style="width:65mm"><col style="width:55mm">\
+          </colgroup>\
+          <tr class="row-h">\
+            <td rowspan="5" style="font-size:6pt">\uc0\u1048 \u1079 \u1084 .</td>\
+            <td rowspan="5" style="font-size:6pt">\uc0\u1051 \u1080 \u1089 \u1090 </td>\
+            <td rowspan="5" style="font-size:6pt">\uc0\u8470  \u1076 \u1086 \u1082 \u1091 \u1084 .</td>\
+            <td rowspan="5" style="font-size:6pt">\uc0\u1055 \u1086 \u1076 \u1087 .</td>\
+            <td rowspan="5" style="font-size:6pt">\uc0\u1044 \u1072 \u1090 \u1072 </td>\
+            <td colspan="2" class="stamp-title" contenteditable="true" data-stamp-key="title">\uc0\u1055 \u1056 \u1054 \u1044 \u1054 \u1051 \u1068 \u1053 \u1067 \u1049  \u1055 \u1056 \u1054 \u1060 \u1048 \u1051 \u1068 </td>\
+          </tr>\
+          <tr class="row-h"><td colspan="2" class="stamp-small" contenteditable="true" data-stamp-key="docName">\uc0\u1043 \u1053 \u1041 -2026.01.\u1055 \u1055 </td></tr>\
+          <tr class="row-h"><td colspan="2" style="font-size:7pt" contenteditable="true" data-stamp-key="subtitle1">\uc0\u1055 \u1088 \u1086 \u1092 \u1080 \u1083 \u1100  \u1043 \u1053 \u1041  \'b7 \u1051 \u1080 \u1089 \u1090  1</td></tr>\
+          <tr class="row-h"><td colspan="2" style="font-size:7pt" contenteditable="true" data-stamp-key="subtitle2">\uc0\u1057 \u1090 \u1072 \u1076 \u1080 \u1103 : \u1055 </td></tr>\
+          <tr class="row-h"><td colspan="2" style="font-size:7pt" contenteditable="true" data-stamp-key="subtitle3">\uc0\u1057 \u1055  341.1325800.2017</td></tr>\
+          <tr class="row-h">\
+            <td colspan="2" class="stamp-label">\uc0\u1056 \u1072 \u1079 \u1088 \u1072 \u1073 .</td>\
+            <td colspan="2" contenteditable="true" data-stamp-key="razrab"></td>\
+            <td contenteditable="true" data-stamp-key="razrabSign"></td>\
+            <td class="stamp-small">\uc0\u1051 \u1080 \u1090 .: <span contenteditable="true" data-stamp-key="lit">\'97</span></td>\
+            <td class="stamp-small">\uc0\u1052 \u1072 \u1089 \u1089 \u1072 : <span contenteditable="true" data-stamp-key="mass">\'97</span></td>\
+          </tr>\
+          <tr class="row-h">\
+            <td colspan="2" class="stamp-label">\uc0\u1055 \u1088 \u1086 \u1074 .</td>\
+            <td colspan="2" contenteditable="true" data-stamp-key="prov"></td>\
+            <td contenteditable="true" data-stamp-key="provSign"></td>\
+            <td colspan="2" class="stamp-small">\uc0\u1052 \u1072 \u1089 \u1096 \u1090 \u1072 \u1073 : <span id="stampScale">1:100</span></td>\
+          </tr>\
+          <tr class="row-h">\
+            <td colspan="2" class="stamp-label">\uc0\u1058 .\u1082 \u1086 \u1085 \u1090 \u1088 .</td>\
+            <td colspan="2" contenteditable="true" data-stamp-key="tkon"></td>\
+            <td contenteditable="true" data-stamp-key="tkonSign"></td>\
+            <td colspan="2" class="stamp-small">\uc0\u1051 \u1080 \u1089 \u1090  <span contenteditable="true" data-stamp-key="listNum">1</span> \'b7 \u1051 \u1080 \u1089 \u1090 \u1086 \u1074  <span contenteditable="true" data-stamp-key="listTotal">1</span></td>\
+          </tr>\
+          <tr class="row-h">\
+            <td colspan="2" class="stamp-label">\uc0\u1053 .\u1082 \u1086 \u1085 \u1090 \u1088 .</td>\
+            <td colspan="2" contenteditable="true" data-stamp-key="nkon"></td>\
+            <td contenteditable="true" data-stamp-key="nkonSign"></td>\
+            <td colspan="2"></td>\
+          </tr>\
+          <tr class="row-h">\
+            <td colspan="2" class="stamp-label">\uc0\u1059 \u1090 \u1074 .</td>\
+            <td colspan="2" contenteditable="true" data-stamp-key="utv"></td>\
+            <td contenteditable="true" data-stamp-key="utvSign"></td>\
+            <td colspan="2"></td>\
+          </tr>\
+          <tr class="row-h"><td colspan="7" class="stamp-org" contenteditable="true" data-stamp-key="org">\uc0\u1054 \u1054 \u1054  \'ab\u1055 \u1088 \u1086 \u1077 \u1082 \u1090 \u1043 \u1053 \u1041 \'bb</td></tr>\
+        </table>\
+      </div>\
+    </div>\
+  </div>\
+</main>\
+\
+<div class="popup" id="groundPopup">\
+  <div class="popup-title"><span>\uc0\u55356 \u57300 \u65039  \u1053 \u1086 \u1074 \u1072 \u1103  \u1090 \u1086 \u1095 \u1082 \u1072  \u1088 \u1077 \u1083 \u1100 \u1077 \u1092 \u1072 </span><span class="hint">Enter \'97 \u1086 \u1082  \'b7 Esc \'97 \u1086 \u1090 \u1084 \u1077 \u1085 \u1072 </span></div>\
+  <label>X, \uc0\u1084  <input type="number" id="gpX" step="0.1"></label>\
+  <label>\uc0\u1060 \u1072 \u1082 \u1090 . \u1086 \u1090 \u1084 ., \u1084  <input type="number" id="gpZ" step="0.01" autofocus></label>\
+  <label>\uc0\u1055 \u1088 \u1086 \u1077 \u1082 \u1090 . \u1086 \u1090 \u1084 ., \u1084  <input type="number" id="gpRedZ" step="0.01"></label>\
+  <div class="popup-actions">\
+    <button class="ok" onclick="Actions.confirmGroundPoint()">\uc0\u1044 \u1086 \u1073 \u1072 \u1074 \u1080 \u1090 \u1100 </button>\
+    <button class="cancel" onclick="Actions.cancelGroundPoint()">\uc0\u1054 \u1090 \u1084 \u1077 \u1085 \u1072 </button>\
+  </div>\
+</div>\
+\
+<div class="status-bar" id="statusBar">\
+  <span class="status-item"><span class="dot" id="statusDot"></span><span id="statusText">\uc0\u1043 \u1086 \u1090 \u1086 \u1074 </span></span>\
+  <span class="status-item" id="statusCoords">X: \'97, Z: \'97</span>\
+  <span class="spacer"></span>\
+  <span class="status-item">\uc0\u1052 \u1072 \u1089 \u1096 \u1090 \u1072 \u1073 : <b id="statusScale">1:100</b></span>\
+  <span class="status-item">\uc0\u1047 \u1091 \u1084 : <b id="statusZoom">100%</b></span>\
+</div>\
+\
+<div class="loading" id="loadingOverlay"></div>\
+<div class="progress" id="progressBar"><div class="progress-bar" id="progressFill"></div></div>\
+\
+<script>\
+/* ========== STATE ========== */\
+const State = \{\
+  rods:[],groundPts:[],utils:[],utilsViolations:[],angleViolations:[],\
+  zoom:1.0,baseWidth:1200,baseHeight:650,pxPerMeter:20,\
+  mapX:null,mapY:null,invMapX:null,invMapY:null,\
+  zMin:0,zMax:0,plotH:0,pipeD:0.110,pipeR:0.055,\
+  isPrinting:false,\
+  draggedNodeIndex:null,draggedGroundIndex:null,\
+  draggedUtilRow:null,draggedUtilId:null,\
+  startUtilX:0,startUtilZ:0,startUtilMouseX:0,startUtilMouseY:0,\
+  startMouseY:0,startNodeZ:0,startRodZ:0,startRodLen:0,startGroundZ:0,\
+  pendingGroundPoint:null,rulerStart:null,rulerEnd:null,rulerMouse:null,\
+  history:[],historyIdx:-1,historyPaused:false,\
+  scale:100,printMode:false,stamp:\{\},\
+  angleLimits:true,maxEntryAngle:24,maxExitAngle:33,maxBendAngle:5,\
+  autoOptimize:true,\
+  lastAutoResult:null\
+\};\
+\
+/* ========== UTILS ========== */\
+const Utils = \{\
+  $:(id)=>document.getElementById(id),\
+  debounce(fn,ms)\{let t;return function(...a)\{clearTimeout(t);t=setTimeout(()=>fn.apply(this,a),ms);\};\},\
+  clamp(v,min,max)\{return Math.max(min,Math.min(max,v));\},\
+  num(v,def=0)\{const n=parseFloat(v);return isNaN(n)?def:n;\},\
+  fmt(v,dec=2)\{return isNaN(v)?'\'97':v.toFixed(dec).replace('.',',');\},\
+  escapeHtml(s)\{return String(s).replace(/[&<>"']/g,c=>(\{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'\}[c]));\},\
+  uuid()\{return 'u_'+Math.random().toString(36).slice(2,10);\},\
+  setStatus(text,kind='ok')\{const dot=Utils.$('statusDot'),t=Utils.$('statusText');if(t)t.textContent=text;if(dot)dot.className='dot'+(kind==='warn'?' warn':kind==='danger'?' danger':'');\},\
+  setModeHint(text)\{const el=Utils.$('modeHint');if(el)el.textContent=text;\},\
+  showLoading(on)\{const el=Utils.$('loadingOverlay');if(el)el.classList.toggle('active',!!on);\},\
+  showProgress(pct)\{const el=Utils.$('progressBar'),f=Utils.$('progressFill');if(!el||!f)return;if(pct<=0)\{el.classList.remove('active');\}else\{el.classList.add('active');f.style.width=pct+'%';if(pct>=100)setTimeout(()=>el.classList.remove('active'),300);\}\}\
+\};\
+\
+/* ========== GEOMETRY ========== */\
+const Geometry = \{\
+  getGround(x,groundPts)\{\
+    if(!groundPts.length)return 0;\
+    if(x<=groundPts[0].x)return groundPts[0].z;\
+    if(x>=groundPts[groundPts.length-1].x)return groundPts[groundPts.length-1].z;\
+    for(let i=0;i<groundPts.length-1;i++)\{\
+      if(x>=groundPts[i].x&&x<=groundPts[i+1].x)\{\
+        const t=(x-groundPts[i].x)/(groundPts[i+1].x-groundPts[i].x);\
+        return groundPts[i].z+t*(groundPts[i+1].z-groundPts[i].z);\
+      \}\
+    \}\
+    return groundPts[0].z;\
+  \},\
+  getRodZ(x,rods)\{\
+    if(!rods.length)return 0;\
+    if(rods.length===1)return rods[0].z;\
+    if(x<=rods[0].x)return rods[0].z;\
+    if(x>=rods[rods.length-1].x)return rods[rods.length-1].z;\
+    for(let i=0;i<rods.length-1;i++)\{\
+      if(x>=rods[i].x&&x<=rods[i+1].x)\{\
+        const dx=rods[i+1].x-rods[i].x||1;\
+        const t=(x-rods[i].x)/dx;\
+        return rods[i].z+t*(rods[i+1].z-rods[i].z);\
+      \}\
+    \}\
+    return rods[rods.length-1].z;\
+  \},\
+  hitUtil(px,py,utils,mapX,mapY)\{\
+    if(!utils||!mapX||!mapY)return null;\
+    const sfp=40;\
+    for(let i=utils.length-1;i>=0;i--)\{\
+      const u=utils[i];const ux=mapX(u.x),uy=mapY(u.centerZ);\
+      const pw=Math.max(10,u.d*sfp);const ph=Math.max(10,(u.h>0?u.h:u.d)*sfp);\
+      if(u.h>0)\{\
+        if(px>=ux-pw/2-5&&px<=ux+pw/2+5&&py>=uy-ph/2-5&&py<=uy+ph/2+5)return u;\
+      \}else\{\
+        if(Math.hypot(px-ux,py-uy)<=ph/2+5)return u;\
+      \}\
+    \}\
+    return null;\
+  \},\
+  hitRod(px,py,rods,mapX,mapY)\{\
+    if(!rods||!mapX||!mapY)return -1;\
+    for(let i=0;i<rods.length;i++)\{\
+      const r=rods[i];\
+      if(Math.hypot(px-mapX(r.x),py-mapY(r.z))<15)return i;\
+    \}\
+    return -1;\
+  \},\
+  hitGround(px,py,groundPts,mapX,mapY)\{\
+    if(!groundPts||!mapX||!mapY)return -1;\
+    for(let i=0;i<groundPts.length;i++)\{\
+      const p=groundPts[i];\
+      if(Math.hypot(px-mapX(p.x),py-mapY(p.z))<15)return i;\
+    \}\
+    return -1;\
+  \},\
+  snap(px,py,mapX,mapY,invMapX,invMapY,rods,groundPts,zoom)\{\
+    const cand=[];\
+    (rods||[]).forEach(r=>cand.push(\{x:r.x,z:r.z\}));\
+    (groundPts||[]).forEach(p=>cand.push(\{x:p.x,z:p.z\}));\
+    const thr=15/zoom;let best=null,bd=thr;\
+    for(const c of cand)\{\
+      if(!mapX||!mapY)break;\
+      const d=Math.hypot(mapX(c.x)-px,mapY(c.z)-py);\
+      if(d<bd)\{bd=d;best=c;\}\
+    \}\
+    if(best)return best;\
+    return \{x:invMapX(px),z:invMapY(py)\};\
+  \},\
+  rodAngleDeg(rod)\{return Math.atan2(rod.slopePct/100,1)*180/Math.PI;\},\
+  bendAngle(a,b)\{return Math.abs(this.rodAngleDeg(b)-this.rodAngleDeg(a));\},\
+  validateAngles(rods)\{\
+    const v=[];\
+    if(!State.angleLimits||rods.length<2)return v;\
+    const entry=this.rodAngleDeg(rods[1]);\
+    if(entry>State.maxEntryAngle+1e-6)v.push(\{kind:'entry',value:entry,limit:State.maxEntryAngle\});\
+    if(rods.length>2)\{\
+      const exit=this.rodAngleDeg(rods[rods.length-1]);\
+      if(exit>State.maxExitAngle+1e-6)v.push(\{kind:'exit',value:exit,limit:State.maxExitAngle\});\
+      for(let i=1;i<rods.length-1;i++)\{\
+        const d=this.bendAngle(rods[i],rods[i+1]);\
+        if(d>State.maxBendAngle+1e-6)v.push(\{kind:'bend',at:i+1,value:d,limit:State.maxBendAngle\});\
+      \}\
+    \}\
+    return v;\
+  \}\
+\};\
+\
+/* ========== TRAJECTORY SOLVER (\uc0\u1095 \u1080 \u1089 \u1090 \u1072 \u1103  \u1083 \u1086 \u1075 \u1080 \u1082 \u1072  \u1073 \u1077 \u1079  DOM) ========== */\
+const TrajectorySolver = \{\
+  /**\
+   * \uc0\u1057 \u1090 \u1088 \u1086 \u1080 \u1090  \u1090 \u1088 \u1072 \u1077 \u1082 \u1090 \u1086 \u1088 \u1080 \u1102  \u1087 \u1086  \u1079 \u1072 \u1076 \u1072 \u1085 \u1085 \u1099 \u1084  \u1087 \u1072 \u1088 \u1072 \u1084 \u1077 \u1090 \u1088 \u1072 \u1084 .\
+   * @param \{Object\} opts - \uc0\u1074 \u1089 \u1077  \u1074 \u1093 \u1086 \u1076 \u1085 \u1099 \u1077  \u1076 \u1072 \u1085 \u1085 \u1099 \u1077 \
+   * @returns \{Object\} \{ slopes, zRequired, descentLen, ascentLen, horizLen, iter,\
+   *                     clearanceViol, angViol, warnings, currentMaxSlope, feasible, reason \}\
+   */\
+  solve(opts)\{\
+    const \{\
+      xStart, xEnd, zStart, zEnd, pipeR, minClearance, maxSlopeDeg,\
+      rodLen, pitL, pitD, startRatio, groundPts, comms,\
+      useAngles, maxEntry, maxExit, maxBend,\
+      autoSnapLast, totalLength, isDegrees\
+    \} = opts;\
+\
+    const getGround=(x)=>Geometry.getGround(x,groundPts);\
+    const warnings=[];\
+    let currentMaxSlope=maxSlopeDeg;\
+    if(useAngles)currentMaxSlope=Math.min(currentMaxSlope,maxEntry,maxExit);\
+\
+    const MAX_ITER=10;\
+    let zRequired=Math.min(zStart,zEnd)-2.0;\
+    let iter=0,slopes=[],descentLen=0,ascentLen=0,horizLen=0;\
+    let clearanceViol=[],angViol=[];\
+    let feasible=true,reason='';\
+\
+    while(iter<MAX_ITER)\{\
+      iter++;\
+\
+      // \uc0\u1059 \u1084 \u1085 \u1086 \u1077  \u1091 \u1075 \u1083 \u1091 \u1073 \u1083 \u1077 \u1085 \u1080 \u1077 : \u1074 \u1099 \u1095 \u1080 \u1089 \u1083 \u1103 \u1077 \u1084  \u1085 \u1077 \u1086 \u1073 \u1093 \u1086 \u1076 \u1080 \u1084 \u1091 \u1102  \u1075 \u1083 \u1091 \u1073 \u1080 \u1085 \u1091  \u1087 \u1086 \u1076  \u1082 \u1072 \u1078 \u1076 \u1086 \u1081  \u1082 \u1086 \u1084 \u1084 \u1091 \u1085 \u1080 \u1082 \u1072 \u1094 \u1080 \u1077 \u1081 \
+      const totalHoriz=xEnd-xStart;\
+      let tanCur=Math.tan(currentMaxSlope*Math.PI/180);\
+      let neededDepth=zRequired;\
+\
+      comms.forEach(c=>\{\
+        if(c.x<xStart-0.01||c.x>xEnd+0.01)return;\
+        const commBottom=c.centerZ-c.vertRadius;\
+        const commTop=c.centerZ+c.vertRadius;\
+        const ourTop=zRequired+pipeR;\
+        const ourBottom=zRequired-pipeR;\
+\
+        // \uc0\u1045 \u1089 \u1083 \u1080  \u1082 \u1086 \u1084 \u1084 \u1091 \u1085 \u1080 \u1082 \u1072 \u1094 \u1080 \u1103  \u1085 \u1072 \u1076  \u1085 \u1072 \u1084 \u1080  \'97 \u1085 \u1091 \u1078 \u1085 \u1086  \u1086 \u1087 \u1091 \u1089 \u1090 \u1080 \u1090 \u1100 \u1089 \u1103 \
+        if(commBottom>=ourTop&&commBottom-ourTop<minClearance)\{\
+          const nz=commBottom-minClearance-pipeR;\
+          if(nz<neededDepth)neededDepth=nz;\
+        \}\
+        // \uc0\u1045 \u1089 \u1083 \u1080  \u1087 \u1077 \u1088 \u1077 \u1089 \u1077 \u1082 \u1072 \u1077 \u1084  \'97 \u1086 \u1087 \u1091 \u1089 \u1090 \u1080 \u1090 \u1100 \u1089 \u1103  \u1087 \u1086 \u1076 \
+        else if(!(commTop<=ourBottom)||(ourBottom-commTop<minClearance))\{\
+          const nz=commBottom-minClearance-pipeR;\
+          if(nz<neededDepth)neededDepth=nz;\
+        \}\
+      \});\
+\
+      if(neededDepth<zRequired-0.001)\{\
+        zRequired=neededDepth;\
+      \}\
+\
+      // \uc0\u1055 \u1088 \u1086 \u1074 \u1077 \u1088 \u1082 \u1072  \u1076 \u1083 \u1080 \u1085 \u1099 \
+      descentLen=(zStart-zRequired)/tanCur;\
+      ascentLen=(zEnd-zRequired)/tanCur;\
+      horizLen=totalHoriz-descentLen-ascentLen;\
+\
+      // \uc0\u1040 \u1076 \u1072 \u1087 \u1090 \u1080 \u1074 \u1085 \u1086 \u1077  \u1089 \u1091 \u1078 \u1077 \u1085 \u1080 \u1077  \u1091 \u1082 \u1083 \u1086 \u1085 \u1072 , \u1077 \u1089 \u1083 \u1080  \u1085 \u1077  \u1074 \u1083 \u1077 \u1079 \u1072 \u1077 \u1084 \
+      let guard=0;\
+      while(horizLen<-0.01&&guard<8)\{\
+        guard++;\
+        const neededSlope=Math.abs(zStart-zRequired)/Math.max(0.1,totalHoriz/2);\
+        const neededDeg=Math.atan(neededSlope)*180/Math.PI;\
+        const newSlope=useAngles?Math.min(currentMaxSlope,Math.max(1,neededDeg)):Math.max(1,neededDeg);\
+        if(newSlope>=currentMaxSlope-0.01)break;\
+        currentMaxSlope=newSlope;\
+        tanCur=Math.tan(currentMaxSlope*Math.PI/180);\
+        descentLen=(zStart-zRequired)/tanCur;\
+        ascentLen=(zEnd-zRequired)/tanCur;\
+        horizLen=totalHoriz-descentLen-ascentLen;\
+        if(descentLen+ascentLen<=totalHoriz+0.01)break;\
+      \}\
+\
+      // \uc0\u1045 \u1089 \u1083 \u1080  \u1074 \u1089 \u1105  \u1077 \u1097 \u1105  \u1085 \u1077  \u1074 \u1083 \u1077 \u1079 \u1072 \u1077 \u1090  \'97 \u1087 \u1086 \u1076 \u1085 \u1080 \u1084 \u1072 \u1077 \u1084  \u1075 \u1083 \u1091 \u1073 \u1080 \u1085 \u1091 \
+      if(descentLen+ascentLen>totalHoriz+0.01)\{\
+        const zFit=(zStart+zEnd-totalHoriz*tanCur)/2;\
+        if(zFit>zRequired+0.01)\{\
+          warnings.push(`\uc0\u1053 \u1077  \u1093 \u1074 \u1072 \u1090 \u1072 \u1077 \u1090  \u1076 \u1083 \u1080 \u1085 \u1099 : \u1075 \u1083 \u1091 \u1073 \u1080 \u1085 \u1072  \u1089 \u1082 \u1086 \u1088 \u1088 \u1077 \u1082 \u1090 \u1080 \u1088 \u1086 \u1074 \u1072 \u1085 \u1072  \u1076 \u1086  $\{(Math.min(zStart,zEnd)-zFit).toFixed(1)\} \u1084 `);\
+          zRequired=zFit;\
+        \}\
+        descentLen=Math.max(0,(zStart-zRequired)/tanCur);\
+        ascentLen=Math.max(0,(zEnd-zRequired)/tanCur);\
+        horizLen=0;\
+      \}\
+\
+      const zFunc=(x)=>\{\
+        if(x<=xStart)return zStart;\
+        if(x>=xEnd)return zEnd;\
+        if(descentLen>0.001&&x<=xStart+descentLen)return zStart+(x-xStart)/descentLen*(zRequired-zStart);\
+        if(ascentLen>0.001&&x>=xEnd-ascentLen)return zEnd+(xEnd-x)/ascentLen*(zRequired-zEnd);\
+        return zRequired;\
+      \};\
+\
+      slopes=[];\
+      let curX=xStart;\
+      for(let i=0;i<500;i++)\{\
+        if(curX>=xEnd-0.05)break;\
+        const eps=Math.min(0.05,(xEnd-curX)/2);\
+        const slope=(zFunc(curX+eps)-zFunc(curX))/eps;\
+        let cl=Utils.clamp(slope,-tanCur,tanCur);\
+\
+        if(useAngles&&slopes.length>0)\{\
+          const pP=slopes[slopes.length-1],pD=Math.atan(pP/100)*180/Math.PI;\
+          const cD=Math.atan(cl)*180/Math.PI,diff=cD-pD;\
+          if(Math.abs(diff)>maxBend)cl=Math.tan((pD+Math.sign(diff)*maxBend)*Math.PI/180);\
+        \}\
+        if(useAngles&&slopes.length===0)\{\
+          const cD=Math.atan(cl)*180/Math.PI;\
+          if(cD>maxEntry)cl=Math.tan(maxEntry*Math.PI/180);\
+        \}\
+\
+        const ang=Math.atan(cl);\
+        const dx=rodLen*Math.cos(ang);\
+        if(curX+dx>=xEnd-0.05)\{\
+          const rd=xEnd-curX;\
+          if(rd<0.05)break;\
+          const fs=(zFunc(xEnd)-zFunc(curX))/rd;\
+          let finalDeg=Math.atan(fs)*180/Math.PI;\
+          if(useAngles)\{\
+            if(finalDeg>maxExit)finalDeg=maxExit;\
+            if(slopes.length>0)\{\
+              const pP=slopes[slopes.length-1],pD=Math.atan(pP/100)*180/Math.PI;\
+              const diff=finalDeg-pD;\
+              if(Math.abs(diff)>maxBend)finalDeg=pD+Math.sign(diff)*maxBend;\
+            \}\
+          \}\
+          const fP=Math.tan(finalDeg*Math.PI/180)*100;\
+          slopes.push(parseFloat((isDegrees?finalDeg:fP).toFixed(2)));\
+          break;\
+        \}\
+        const ad=ang*180/Math.PI,ap=Math.tan(ang)*100;\
+        slopes.push(parseFloat((isDegrees?ad:ap).toFixed(2)));\
+        curX+=dx;\
+      \}\
+\
+      if(slopes.length===0)\{feasible=false;reason='\uc0\u1053 \u1077  \u1091 \u1076 \u1072 \u1083 \u1086 \u1089 \u1100  \u1087 \u1086 \u1089 \u1090 \u1088 \u1086 \u1080 \u1090 \u1100  \u1076 \u1072 \u1078 \u1077  \u1087 \u1077 \u1088 \u1074 \u1091 \u1102  \u1096 \u1090 \u1072 \u1085 \u1075 \u1091 ';break;\}\
+\
+      // \uc0\u1055 \u1088 \u1086 \u1074 \u1077 \u1088 \u1082 \u1072  \u1089  \u1088 \u1077 \u1072 \u1083 \u1100 \u1085 \u1086 \u1081  \u1089 \u1073 \u1086 \u1088 \u1082 \u1086 \u1081  (\u1089  \u1091 \u1095 \u1105 \u1090 \u1086 \u1084  snapLastRod)\
+      const tR=Actions.computeRods(slopes,isDegrees?'deg':'pct',totalLength,rodLen,pitL,pitD,startRatio,pipeR,groundPts);\
+\
+      if(autoSnapLast)\{\
+        const lI=tR.length-1;\
+        if(lI>=1)\{\
+          const pR=tR[lI-1];\
+          const xT=totalLength-pitL/2;\
+          const zT=getGround(xT)-pitD*startRatio;\
+          if(pR.x<xT-0.05)\{\
+            const dxL=xT-pR.x,dzL=zT-pR.z;\
+            if(dxL>0.01)\{\
+              let lD=Math.atan2(dzL,dxL)*180/Math.PI;\
+              if(useAngles)\{\
+                if(lD>maxExit)lD=maxExit;\
+                const pD=Math.atan(pR.slopePct/100)*180/Math.PI;\
+                const diff=lD-pD;\
+                if(Math.abs(diff)>maxBend)lD=pD+Math.sign(diff)*maxBend;\
+              \}\
+              const lR=lD*Math.PI/180;\
+              const nL=dxL/Math.cos(lR);\
+              const lRo=tR[lI];\
+              lRo.x=pR.x+nL*Math.cos(lR);lRo.z=pR.z+nL*Math.sin(lR);\
+              lRo.slopeDeg=lD;lRo.slopePct=Math.tan(lR)*100;lRo.len=nL;\
+              lRo.depth=getGround(lRo.x)-(lRo.z+pipeR);\
+            \}\
+          \}\
+        \}\
+      \}\
+\
+      Actions.calcClearances(tR,comms,pipeR);\
+      clearanceViol=comms.filter(c=>c.x>=xStart-0.01&&c.x<=xEnd+0.01&&c.clearance<minClearance-0.01);\
+      angViol=Geometry.validateAngles(tR);\
+\
+      if(clearanceViol.length===0&&angViol.length===0)break;\
+\
+      // \uc0\u1059 \u1075 \u1083 \u1091 \u1073 \u1083 \u1077 \u1085 \u1080 \u1077  \u1080 \u1083 \u1080  \u1091 \u1084 \u1077 \u1085 \u1100 \u1096 \u1077 \u1085 \u1080 \u1077  \u1091 \u1082 \u1083 \u1086 \u1085 \u1072 \
+      if(clearanceViol.length>0)\{\
+        let deepestNeed=0;\
+        clearanceViol.forEach(v=>\{\
+          const need=minClearance-v.clearance;\
+          if(need>deepestNeed)deepestNeed=need;\
+        \});\
+        zRequired-=deepestNeed+0.05;\
+        continue;\
+      \}\
+      if(angViol.length>0&&useAngles)\{\
+        currentMaxSlope=Math.max(1,currentMaxSlope-1);\
+        zRequired-=0.1;\
+        continue;\
+      \}\
+      break;\
+    \}\
+\
+    // \uc0\u1060 \u1080 \u1085 \u1072 \u1083 \u1100 \u1085 \u1072 \u1103  \u1087 \u1088 \u1086 \u1074 \u1077 \u1088 \u1082 \u1072 \
+    const fR=Actions.computeRods(slopes,isDegrees?'deg':'pct',totalLength,rodLen,pitL,pitD,startRatio,pipeR,groundPts);\
+    if(autoSnapLast)\{\
+      const lI=fR.length-1;\
+      if(lI>=1)\{\
+        const pR=fR[lI-1];\
+        const xT=totalLength-pitL/2;\
+        const zT=getGround(xT)-pitD*startRatio;\
+        if(pR.x<xT-0.05)\{\
+          const dxL=xT-pR.x,dzL=zT-pR.z;\
+          if(dxL>0.01)\{\
+            let lD=Math.atan2(dzL,dxL)*180/Math.PI;\
+            if(useAngles)\{\
+              if(lD>maxExit)lD=maxExit;\
+              const pD=Math.atan(pR.slopePct/100)*180/Math.PI;\
+              const diff=lD-pD;\
+              if(Math.abs(diff)>maxBend)lD=pD+Math.sign(diff)*maxBend;\
+            \}\
+            const lR=lD*Math.PI/180;\
+            const nL=dxL/Math.cos(lR);\
+            const lRo=fR[lI];\
+            lRo.x=pR.x+nL*Math.cos(lR);lRo.z=pR.z+nL*Math.sin(lR);\
+            lRo.slopeDeg=lD;lRo.slopePct=Math.tan(lR)*100;lRo.len=nL;\
+            lRo.depth=getGround(lRo.x)-(lRo.z+pipeR);\
+          \}\
+        \}\
+      \}\
+    \}\
+    Actions.calcClearances(fR,comms,pipeR);\
+    const fCV=comms.filter(c=>c.x>=xStart-0.01&&c.x<=xEnd+0.01&&c.clearance<minClearance-0.01);\
+    const fAV=Geometry.validateAngles(fR);\
+\
+    if(!feasible&&!reason)\{\
+      if(fCV.length>0)reason=`\uc0\u1053 \u1077  \u1091 \u1076 \u1072 \u1083 \u1086 \u1089 \u1100  \u1086 \u1073 \u1077 \u1089 \u1087 \u1077 \u1095 \u1080 \u1090 \u1100  \u1079 \u1072 \u1079 \u1086 \u1088  $\{minClearance\}\u1084  \u1087 \u1086 \u1076  $\{fCV.length\} \u1082 \u1086 \u1084 \u1084 \u1091 \u1085 \u1080 \u1082 \u1072 \u1094 \u1080 \u1103 \u1084 \u1080 `;\
+      else if(fAV.length>0)reason=`\uc0\u1053 \u1077  \u1091 \u1076 \u1072 \u1083 \u1086 \u1089 \u1100  \u1089 \u1086 \u1073 \u1083 \u1102 \u1089 \u1090 \u1080  \u1091 \u1075 \u1083 \u1086 \u1074 \u1099 \u1077  \u1086 \u1075 \u1088 \u1072 \u1085 \u1080 \u1095 \u1077 \u1085 \u1080 \u1103  ($\{fAV.length\} \u1085 \u1072 \u1088 \u1091 \u1096 \u1077 \u1085 \u1080 \u1081 )`;\
+    \}\
+\
+    return \{\
+      slopes:slopes.slice(),zRequired,descentLen,ascentLen,horizLen,iter,\
+      currentMaxSlope,clearanceViol:fCV,angViol:fAV,warnings,\
+      minClearance,feasible:feasible&&fCV.length===0&&fAV.length===0,reason\
+    \};\
+  \}\
+\};\
+\
+/* ========== CALC (\uc0\u1057 \u1055  341) ========== */\
+const Calc = \{\
+  TABLE_7_2:\{1:1.0,2:2.0,3:2.15,4:2.4,5:3.0,6:3.0,7:3.0,8:3.3,9:3.83\},\
+  diameter()\{\
+    const pc=parseInt(Utils.$('pipeCount').value,10)||1;\
+    const pd=Utils.num(Utils.$('pipeOuterD').value,110);\
+    const tl=Utils.num(Utils.$('totalLength').value,100);\
+    const st=Utils.$('soilType').value;\
+    const eq=pd*Calc.TABLE_7_2[pc];\
+    let mb;\
+    if(pc===1)\{\
+      if(pd<=200)mb=tl<=50?1.2*pd:tl<=99?1.3*pd:tl<=299?1.4*pd:pd+100;\
+      else if(pd<=599)mb=tl<=99?1.3*pd:tl<=299?1.4*pd:1.5*pd;\
+      else mb=pd+300;\
+    \}else\{\
+      if(eq<=200)mb=tl<=50?1.2*eq:tl<=99?1.3*eq:1.4*eq;\
+      else if(eq<=599)mb=tl<=99?1.3*eq:tl<=299?1.4*eq:1.5*eq;\
+      else mb=eq+300;\
+    \}\
+    if(mb<eq*1.2)mb=eq*1.2;\
+    if(st==='hard'&&mb<eq*1.3)mb=eq*1.3;\
+    mb=Math.ceil(mb/10)*10;\
+    const clearance=(mb-eq)/2;\
+    Utils.$('calcResult').innerHTML=`\
+      <div class="row"><span>\uc0\u1069 \u1082 \u1074 \u1080 \u1074 \u1072 \u1083 \u1077 \u1085 \u1090 \u1085 \u1099 \u1081  \'d8:</span><span class="val">$\{eq.toFixed(0)\} \u1084 \u1084 </span></div>\
+      <div class="row"><span>\uc0\u1052 \u1080 \u1085 . \'d8 \u1082 \u1072 \u1085 \u1072 \u1083 \u1072 :</span><span class="val">$\{mb.toFixed(0)\} \u1084 \u1084 </span></div>\
+      <div class="row"><span>\uc0\u1047 \u1072 \u1079 \u1086 \u1088  \u1074  \u1089 \u1074 \u1077 \u1090 \u1091 :</span><span class="val">$\{clearance.toFixed(0)\} \u1084 \u1084 </span></div>\
+      <div class="norm">\uc0\u1057 \u1055  341.1325800.2017, \u1090 \u1072 \u1073 \u1083 . 7.2, 8.3</div>`;\
+    State.pipeD=mb/1000;\
+    State.pipeR=State.pipeD/2;\
+  \}\
+\};\
+\
+/* ========== STAMP ========== */\
+const Stamp = \{\
+  render()\{const saved=State.stamp||\{\};document.querySelectorAll('[data-stamp-key]').forEach(el=>\{const k=el.dataset.stampKey;if(saved[k]!==undefined)el.textContent=saved[k];\});\},\
+  collect()\{State.stamp=State.stamp||\{\};document.querySelectorAll('[data-stamp-key]').forEach(el=>\{State.stamp[el.dataset.stampKey]=el.textContent;\});\},\
+  bindEditing()\{document.querySelectorAll('.gost-stamp [contenteditable="true"]').forEach(el=>\{el.addEventListener('keydown',ev=>\{if(ev.key==='Enter')\{ev.preventDefault();el.blur();\}\});el.addEventListener('blur',()=>Stamp.collect());el.addEventListener('input',Utils.debounce(()=>Stamp.collect(),200));\});\},\
+  updateScale()\{const el=Utils.$('stampScale');if(el)el.textContent=`1:$\{State.scale\}`;\},\
+  syncOrg()\{const org=document.querySelector('[data-stamp-key="org"]');if(org)org.textContent=Utils.$('orgName').value||'\uc0\u1054 \u1088 \u1075 \u1072 \u1085 \u1080 \u1079 \u1072 \u1094 \u1080 \u1103 ';Stamp.collect();\},\
+  syncObj()\{const doc=document.querySelector('[data-stamp-key="docName"]');if(doc)doc.textContent=Utils.$('objName').value||'\uc0\u1043 \u1053 \u1041 -2026.01.\u1055 \u1055 ';Stamp.collect();\}\
+\};\
+\
+/* ========== HISTORY ========== */\
+const History = \{\
+  MAX:30,currentSnap:null,\
+  snapshot()\{return JSON.stringify(\{\
+    rods:Array.from(document.querySelectorAll('#rodsContainer input')).map(i=>i.value),\
+    ground:Array.from(document.querySelectorAll('#tGround tbody tr')).map(tr=>(\{x:tr.querySelector('[data-field="x"]')?.value,z:tr.querySelector('[data-field="z"]')?.value,redz:tr.querySelector('[data-field="redz"]')?.value\})),\
+    utils:Array.from(document.querySelectorAll('#tUtils tbody tr')).map(tr=>(\{x:tr.querySelector('[data-field="x"]')?.value,type:tr.querySelector('[data-field="type"]')?.value,mat:tr.querySelector('[data-field="mat"]')?.value,d:tr.querySelector('[data-field="d"]')?.value,h:tr.querySelector('[data-field="h"]')?.value,elev:tr.querySelector('[data-field="elev"]')?.value,ref:tr.querySelector('[data-field="ref"]')?.value,id:tr.dataset.uid\})),\
+    stamp:State.stamp||\{\}\
+  \});\},\
+  push()\{if(State.isPrinting||State.historyPaused)return;const snap=History.snapshot();if(History.currentSnap===snap)return;State.history=State.history.slice(0,State.historyIdx+1);State.history.push(snap);if(State.history.length>History.MAX)State.history.shift();State.historyIdx=State.history.length-1;History.currentSnap=snap;\},\
+  apply(snap)\{if(!snap)return;const data=JSON.parse(snap);\
+    document.getElementById('rodsContainer').innerHTML='';\
+    (data.rods||[]).forEach((v,i)=>\{const d=document.createElement('div');d.className='rod-box';d.innerHTML=`<label>\uc0\u8470 $\{i+1\}</label><input type="number" value="$\{v\}" step="0.01">`;document.getElementById('rodsContainer').appendChild(d);\});\
+    document.querySelector('#tGround tbody').innerHTML='';\
+    (data.ground||[]).forEach(g=>UI.addGroundRowRaw(g.x,g.z,g.redz,false));\
+    document.querySelector('#tUtils tbody').innerHTML='';\
+    (data.utils||[]).forEach(u=>UI.addUtilRowRaw(u.x,u.type,u.mat,u.d,u.h,u.elev,u.ref,u.id,false));\
+    State.stamp=data.stamp||\{\};Stamp.render();Actions.build(true);\
+  \},\
+  undo()\{if(State.historyIdx<=0)\{Utils.setStatus('\uc0\u1053 \u1077 \u1095 \u1077 \u1075 \u1086  \u1086 \u1090 \u1084 \u1077 \u1085 \u1103 \u1090 \u1100 ','warn');return;\}State.historyIdx--;History.apply(State.history[State.historyIdx]);History.currentSnap=State.history[State.historyIdx];Utils.setStatus('\u1054 \u1090 \u1084 \u1077 \u1085 \u1077 \u1085 \u1086 ');\},\
+  redo()\{if(State.historyIdx>=State.history.length-1)\{Utils.setStatus('\uc0\u1053 \u1077 \u1095 \u1077 \u1075 \u1086  \u1087 \u1086 \u1074 \u1090 \u1086 \u1088 \u1103 \u1090 \u1100 ','warn');return;\}State.historyIdx++;History.apply(State.history[State.historyIdx]);History.currentSnap=State.history[State.historyIdx];Utils.setStatus('\u1055 \u1086 \u1074 \u1090 \u1086 \u1088 \u1077 \u1085 \u1086 ');\}\
+\};\
+\
+/* ========== AUTOSAVE ========== */\
+const AutoSave = \{\
+  KEY:'gnb_profile_autosave_v3',\
+  save()\{try\{const data=IO._collectData();localStorage.setItem(AutoSave.KEY,JSON.stringify(data));\}catch(e)\{\}\},\
+  load()\{try\{const raw=localStorage.getItem(AutoSave.KEY);if(!raw)return null;return JSON.parse(raw);\}catch(e)\{return null;\}\},\
+  clear()\{try\{localStorage.removeItem(AutoSave.KEY);\}catch(e)\{\}\},\
+  start()\{setInterval(()=>AutoSave.save(),30000);\}\
+\};\
+\
+/* ========== UI ========== */\
+const UI = \{\
+  init()\{\
+    ['totalLength','rodLen','pitL','pitW','pitD','startDepthPct','slopeUnit','pipeDesc'].forEach(id=>\{const el=Utils.$(id);if(el)el.addEventListener('change',()=>\{Calc.diameter();Actions.build();\});\});\
+    ['pipeCount','pipeOuterD','soilType'].forEach(id=>\{const el=Utils.$(id);if(el)el.addEventListener('change',()=>\{Calc.diameter();Actions.build();\});\});\
+    Utils.$('zoomSlider').addEventListener('input',e=>UI.setZoom(e.target.value/100));\
+    Utils.$('gostScale').addEventListener('change',()=>\{State.scale=parseInt(Utils.$('gostScale').value,10)||100;Stamp.updateScale();Actions.build();\});\
+    Utils.$('gostFormat').addEventListener('change',()=>UI.applyFormat());\
+    Utils.$('orgName').addEventListener('input',Stamp.syncOrg);\
+    Utils.$('objName').addEventListener('input',Stamp.syncObj);\
+    Utils.$('autoSnapLast').addEventListener('change',()=>Actions.build());\
+    const angChk=Utils.$('angleLimitsCheckbox');\
+    if(angChk)\{State.angleLimits=angChk.checked;angChk.addEventListener('change',()=>\{State.angleLimits=angChk.checked;Actions.build();\});\}\
+    const autoOpt=Utils.$('autoOptimize'),manual=Utils.$('autoManualGroup');\
+    function syncAutoOpt()\{if(!autoOpt)return;State.autoOptimize=autoOpt.checked;if(manual)\{manual.style.opacity=autoOpt.checked?'0.5':'1';manual.style.pointerEvents=autoOpt.checked?'none':'auto';\}\}\
+    if(autoOpt)\{syncAutoOpt();autoOpt.addEventListener('change',syncAutoOpt);\}\
+    ['drawModeCheckbox','groundEditCheckbox','rulerCheckbox'].forEach(id=>\{const el=Utils.$(id);if(el)el.addEventListener('change',()=>Events.onModeChange(id));\});\
+    window.addEventListener('beforeprint',()=>\{State.isPrinting=true;Actions.build(true,true);\});\
+    window.addEventListener('afterprint',()=>\{State.isPrinting=false;Actions.build(true,false);\});\
+    Events.bindKeyboard();\
+    Stamp.bindEditing();\
+  \},\
+  toggleSection(head)\{head.parentElement.classList.toggle('open');\},\
+  toggleSidebar()\{Utils.$('sidebar').classList.toggle('collapsed');\},\
+  setZoom(z)\{State.zoom=Utils.clamp(z,0.4,3);Utils.$('zoomDisplay').textContent=Math.round(State.zoom*100)+'%';Utils.$('statusZoom').textContent=Math.round(State.zoom*100)+'%';Utils.$('zoomSlider').value=Math.round(State.zoom*100);Actions.build(true);\},\
+  zoomIn()\{UI.setZoom(State.zoom+0.1);\},\
+  zoomOut()\{UI.setZoom(State.zoom-0.1);\},\
+  resetZoom()\{UI.setZoom(1.0);\},\
+  zoomFit()\{const ws=document.querySelector('.canvas-wrap');if(!ws)return;const avail=ws.clientWidth-40;const needed=State.baseWidth*State.zoom;UI.setZoom(needed>avail?avail/State.baseWidth:1);\},\
+  applyFormat()\{\
+    const f=Utils.$('gostFormat').value;\
+    const sizes=\{A3:[420,297],A2:[594,420],A1:[841,594]\};\
+    const [w,h]=sizes[f]||sizes.A3;\
+    document.querySelector('.drawing-sheet').style.minWidth=w+'mm';\
+    document.querySelector('.drawing-sheet').style.minHeight=h+'mm';\
+    document.querySelector('.gost-frame').style.minHeight=h+'mm';\
+    let style=document.getElementById('dynPageStyle');\
+    if(!style)\{style=document.createElement('style');style.id='dynPageStyle';document.head.appendChild(style);\}\
+    style.textContent=`@media print \{ @page \{ size: $\{f\} landscape; margin: 5mm; \} \}`;\
+    Actions.build();\
+  \},\
+  addRod(val=0)\{const c=Utils.$('rodsContainer');const n=c.children.length;const d=document.createElement('div');d.className='rod-box';d.innerHTML=`<label>\uc0\u8470 $\{n+1\}</label><input type="number" value="$\{val\}" step="0.01">`;c.appendChild(d);Actions.build();\},\
+  removeRod()\{const c=Utils.$('rodsContainer');if(c.children.length>0)\{c.removeChild(c.lastChild);Actions.build();\}\},\
+  addGroundRowRaw(x,z,redZ,triggerBuild=true)\{\
+    const tb=document.querySelector('#tGround tbody');\
+    const tr=document.createElement('tr');\
+    tr.innerHTML=`\
+      <td><input type="number" data-field="x" value="$\{Utils.num(x,0).toFixed(1)\}" step="0.1"></td>\
+      <td><input type="number" data-field="z" value="$\{Utils.num(z,134).toFixed(2)\}" step="0.01"></td>\
+      <td><input type="number" data-field="redz" value="$\{Utils.num(redZ,z).toFixed(2)\}" step="0.01"></td>\
+      <td><button class="icon-btn danger" onclick="this.closest('tr').remove(); Actions.build();">\'d7</button></td>`;\
+    tb.appendChild(tr);\
+    if(triggerBuild)Actions.build();\
+  \},\
+  addGroundRow()\{UI.addGroundRowRaw(0,134,134,false);Actions.build();\},\
+  addUtilRowRaw(x,type,mat,d,h,elev,ref,id,triggerBuild=true)\{\
+    const tb=document.querySelector('#tUtils tbody');\
+    const tr=document.createElement('tr');\
+    tr.dataset.uid=id||Utils.uuid();\
+    tr.innerHTML=`\
+      <td><input type="number" data-field="x" value="$\{Utils.num(x,15).toFixed(1)\}" step="0.1"></td>\
+      <td><input type="text" data-field="type" value="$\{Utils.escapeHtml(type)\}"></td>\
+      <td><input type="text" data-field="mat" value="$\{Utils.escapeHtml(mat)\}"></td>\
+      <td><input type="number" data-field="d" value="$\{Utils.num(d,300)\}" step="10"></td>\
+      <td><input type="number" data-field="h" value="$\{Utils.num(h,0)\}" step="10"></td>\
+      <td><input type="number" data-field="elev" value="$\{Utils.num(elev,130).toFixed(2)\}" step="0.01"></td>\
+      <td>\
+        <select data-field="ref">\
+          <option value="bottom" $\{ref==='bottom'?'selected':''\}>\uc0\u1051 \u1086 \u1090 \u1086 \u1082 </option>\
+          <option value="center" $\{ref==='center'?'selected':''\}>\uc0\u1054 \u1089 \u1100 </option>\
+          <option value="top" $\{ref==='top'?'selected':''\}>\uc0\u1042 \u1077 \u1088 \u1093 </option>\
+        </select>\
+      </td>\
+      <td><button class="icon-btn danger" onclick="this.closest('tr').remove(); Actions.build();">\'d7</button></td>`;\
+    tb.appendChild(tr);\
+    if(triggerBuild)Actions.build();\
+  \},\
+  addUtilRow(x=15,type='\uc0\u1058 \u1077 \u1087 \u1083 \u1086 \u1089 \u1077 \u1090 \u1100 ',mat='\u1082 \u1072 \u1085 \u1072 \u1083 ',d=1900,h=1500,elev=120.33,ref='bottom')\{UI.addUtilRowRaw(x,type,mat,d,h,elev,ref,null,false);Actions.build();\},\
+  clearRuler()\{State.rulerStart=State.rulerEnd=State.rulerMouse=null;Utils.$('rulerDisplay').style.display='none';Actions.build(true);\},\
+  updateRulerDisplay()\{\
+    const el=Utils.$('rulerDisplay'),t=Utils.$('rulerText');\
+    if(State.rulerStart&&State.rulerEnd)\{\
+      const dx=State.rulerEnd.x-State.rulerStart.x,dz=State.rulerEnd.z-State.rulerStart.z;\
+      const L=Math.sqrt(dx*dx+dz*dz);\
+      t.innerHTML=`<div>L: <b>$\{L.toFixed(2)\} \uc0\u1084 </b></div><div style="color:#6b7280">\u916 X: $\{dx.toFixed(2)\} \'b7 \u916 Z: $\{dz.toFixed(2)\}</div>`;\
+      el.style.display='block';\
+    \}else if(State.rulerStart)\{\
+      t.innerHTML=`<div style="color:#6b7280">X=$\{State.rulerStart.x.toFixed(2)\}, Z=$\{State.rulerStart.z.toFixed(2)\}</div><div style="color:var(--c-pink)">\uc0\u1059 \u1082 \u1072 \u1078 \u1080 \u1090 \u1077  \u1082 \u1086 \u1085 \u1077 \u1094 </div>`;\
+      el.style.display='block';\
+    \}else el.style.display='none';\
+  \}\
+\};\
+\
+/* ========== ACTIONS ========== */\
+const Actions = \{\
+  build(isDragging=false,forPrint=false)\{\
+    try\{\
+      State.printMode=!!forPrint;\
+      const totalLength=Math.max(0.1,Utils.num(Utils.$('totalLength').value,100));\
+      const rodLen=Utils.num(Utils.$('rodLen').value,3);\
+      const pipeD=State.pipeD;const pipeR=pipeD/2;\
+      const pitD=Utils.num(Utils.$('pitD').value,1.5);\
+      const pitL=Utils.num(Utils.$('pitL').value,1.5);\
+      const slopeUnit=Utils.$('slopeUnit').value;\
+      const startPct=Utils.num(Utils.$('startDepthPct').value,100);\
+      const startRatio=Utils.clamp(startPct/100,0,1);\
+      const scale=parseInt(Utils.$('gostScale').value,10)||100;\
+      State.scale=scale;\
+\
+      const groundPts=Actions.readGround();\
+      if(groundPts.length===0)groundPts.push(\{x:0,z:134,redZ:134\},\{x:totalLength,z:134,redZ:134\});\
+      groundPts.sort((a,b)=>a.x-b.x);\
+      const utils=Actions.readUtils();\
+      const rawSlopes=Array.from(document.querySelectorAll('#rodsContainer input')).map(i=>Utils.num(i.value,0));\
+      const rods=Actions.computeRods(rawSlopes,slopeUnit,totalLength,rodLen,pitL,pitD,startRatio,pipeR,groundPts);\
+\
+      if(Utils.$('autoSnapLast').checked)Actions.snapLastRod(rods,totalLength,pitL,pitD,startRatio,pipeR,slopeUnit,groundPts,isDragging);\
+\
+      Actions.calcClearances(rods,utils,pipeR);\
+      State.angleViolations=Geometry.validateAngles(rods);\
+\
+      let zMin=Math.min(...groundPts.map(p=>Math.min(p.z,p.redZ)),...rods.map(r=>r.z-pipeR),...utils.map(u=>u.centerZ-u.vertRadius));\
+      let zMax=Math.max(...groundPts.map(p=>Math.max(p.z,p.redZ)),...rods.map(r=>r.z+pipeR),...utils.map(u=>u.centerZ+u.vertRadius));\
+      zMin=Math.floor(zMin-1.5);zMax=Math.ceil(zMax+2);\
+      if(zMax-zMin<6)zMax=zMin+6;\
+\
+      const pxPerMeter=2000/scale;\
+      const plotW=totalLength*pxPerMeter;\
+      const plotH=(zMax-zMin)*pxPerMeter;\
+      const PAD=\{top:100,bottom:70,left:220,right:160\};\
+      const baseW=PAD.left+plotW+PAD.right;\
+      const baseH=PAD.top+plotH+PAD.bottom;\
+\
+      State.baseWidth=baseW;State.baseHeight=baseH;\
+      State.pxPerMeter=pxPerMeter;State.totalLength=totalLength;\
+      State.pitD=pitD;State.pitL=pitL;State.startRatio=startRatio;State.slopeUnit=slopeUnit;\
+      State.mapX=(x)=>PAD.left+x*pxPerMeter;\
+      State.mapY=(z)=>PAD.top+(zMax-z)*pxPerMeter;\
+      State.invMapX=(px)=>(px-PAD.left)/pxPerMeter;\
+      State.invMapY=(py)=>zMax-(py-PAD.top)/pxPerMeter;\
+      State.zMin=zMin;State.zMax=zMax;State.plotH=plotH;State.PAD=PAD;\
+      State.rods=rods;State.groundPts=groundPts;State.utils=utils;\
+      Actions.checkClearances();\
+\
+      const canvas=Utils.$('c');\
+      const dpr=window.devicePixelRatio||1;\
+      const desiredScale=State.printMode?Math.max(3,dpr):Math.max(2,dpr);\
+      let sf=State.zoom*desiredScale;\
+      let tW=baseW*sf,tH=baseH*sf;\
+      if(tW>12000)\{sf*=12000/tW;tW=baseW*sf;tH=baseH*sf;\}\
+      canvas.width=Math.max(1,Math.round(tW));\
+      canvas.height=Math.max(1,Math.round(tH));\
+      canvas.style.width=(baseW*State.zoom)+'px';\
+      canvas.style.height=(baseH*State.zoom)+'px';\
+\
+      Renderer.draw(\{sf\});\
+      if(!isDragging)\{\
+        Renderer.table(rods,slopeUnit,groundPts);\
+        Actions.updateStats();\
+        Stamp.collect();\
+        if(!State.printMode)History.push();\
+      \}\
+      const clr=State.utilsViolations.length,ang=State.angleViolations.length;\
+      Utils.setStatus(clr+ang>0?`\uc0\u1053 \u1072 \u1088 \u1091 \u1096 \u1077 \u1085 \u1080 \u1081 : \u1079 \u1072 \u1079 \u1086 \u1088 \u1099  $\{clr\}, \u1091 \u1075 \u1083 \u1099  $\{ang\}`:'\u1055 \u1088 \u1086 \u1092 \u1080 \u1083 \u1100  \u1087 \u1086 \u1089 \u1090 \u1088 \u1086 \u1077 \u1085 ',clr+ang>0?'warn':'ok');\
+      Utils.setModeHint('\uc0\u1043 \u1086 \u1090 \u1086 \u1074 ');\
+    \}catch(e)\{console.error('build error:',e);Utils.setStatus('\uc0\u1054 \u1096 \u1080 \u1073 \u1082 \u1072 : '+e.message,'danger');\}\
+  \},\
+\
+  calcClearances(rods,utils,pipeR)\{\
+    utils.forEach(u=>\{\
+      u.rodZ=Geometry.getRodZ(u.x,rods);\
+      u.vertRadius=(u.h>0?u.h:u.d)/2;\
+      const above=u.centerZ>u.rodZ;\
+      const eU=above?(u.centerZ-u.vertRadius):(u.centerZ+u.vertRadius);\
+      const eR=above?(u.rodZ+pipeR):(u.rodZ-pipeR);\
+      u.clearance=Math.abs(eU-eR);\
+      u.isUtilAbove=above;\
+    \});\
+  \},\
+\
+  checkClearances()\{\
+    const minNorm=Math.max(0.5,Utils.num(Utils.$('autoClearance').value,1.5));\
+    State.utilsViolations=(State.utils||[]).filter(u=>u.clearance<minNorm-0.01).map(u=>(\{x:u.x,type:u.type,clearance:u.clearance,need:minNorm,uid:u.uid\}));\
+    return State.utilsViolations;\
+  \},\
+\
+  readGround()\{\
+    const arr=[];\
+    document.querySelectorAll('#tGround tbody tr').forEach(tr=>\{\
+      const x=Utils.num(tr.querySelector('[data-field="x"]')?.value,NaN);\
+      const z=Utils.num(tr.querySelector('[data-field="z"]')?.value,NaN);\
+      const redZ=Utils.num(tr.querySelector('[data-field="redz"]')?.value,z);\
+      if(!isNaN(x)&&!isNaN(z))arr.push(\{x,z,redZ\});\
+    \});\
+    return arr;\
+  \},\
+\
+  readUtils()\{\
+    const arr=[];\
+    document.querySelectorAll('#tUtils tbody tr').forEach(tr=>\{\
+      const x=Utils.num(tr.querySelector('[data-field="x"]')?.value,NaN);\
+      const type=tr.querySelector('[data-field="type"]')?.value||'';\
+      const mat=tr.querySelector('[data-field="mat"]')?.value||'';\
+      const d=Utils.num(tr.querySelector('[data-field="d"]')?.value,NaN)/1000;\
+      const h=Utils.num(tr.querySelector('[data-field="h"]')?.value,0)/1000||0;\
+      const elev=Utils.num(tr.querySelector('[data-field="elev"]')?.value,NaN);\
+      const ref=tr.querySelector('[data-field="ref"]')?.value||'center';\
+      if(!isNaN(x)&&!isNaN(d)&&!isNaN(elev)&&d>0)\{\
+        let centerZ=elev;\
+        if(ref==='bottom')centerZ=elev+(h>0?h:d)/2;\
+        if(ref==='top')centerZ=elev-(h>0?h:d)/2;\
+        const vertRadius=(h>0?h:d)/2;\
+        if(!isNaN(centerZ)&&vertRadius>0)arr.push(\{x,type,mat,d,h,elev,ref,centerZ,vertRadius,uid:tr.dataset.uid\});\
+      \}\
+    \});\
+    arr.sort((a,b)=>a.x-b.x);\
+    return arr;\
+  \},\
+\
+  computeRods(rawSlopes,slopeUnit,totalLength,rodLen,pitL,pitD,startRatio,pipeR,groundPts)\{\
+    const getGround=(x)=>Geometry.getGround(x,groundPts);\
+    const rods=[];\
+    let curX=pitL;\
+    let curZ=getGround(pitL)-pitD*startRatio;\
+    rods.push(\{num:0,x:curX,z:curZ,depth:getGround(curX)-(curZ+pipeR),len:0,dist:0,slopeDeg:0,slopePct:0,radius:null\});\
+    for(let i=0;i<rawSlopes.length;i++)\{\
+      const val=rawSlopes[i];\
+      const sPct=slopeUnit==='pct'?val:Math.tan(val*Math.PI/180)*100;\
+      const sDeg=slopeUnit==='deg'?val:Math.atan(val/100)*180/Math.PI;\
+      const ang=sDeg*Math.PI/180;\
+      curX+=rodLen*Math.cos(ang);\
+      curZ+=rodLen*Math.sin(ang);\
+      let radius=null;\
+      if(i>0)\{\
+        const prevDeg=rods[rods.length-1].slopeDeg;\
+        const delta=Math.abs(sDeg-prevDeg)*Math.PI/180;\
+        if(delta>1e-3)radius=rodLen/delta;\
+      \}\
+      rods.push(\{num:i+1,slopePct:sPct,slopeDeg:sDeg,x:curX,z:curZ,depth:getGround(curX)-(curZ+pipeR),len:rodLen,dist:curX,radius\});\
+    \}\
+    return rods;\
+  \},\
+\
+  snapLastRod(rods,totalLength,pitL,pitD,startRatio,pipeR,slopeUnit,groundPts,isDragging)\{\
+    if(rods.length<2)return;\
+    const lastIdx=rods.length-1;\
+    if(isDragging&&State.draggedNodeIndex===lastIdx)return;\
+    const getGround=(x)=>Geometry.getGround(x,groundPts);\
+    const lastRod=rods[lastIdx];\
+    const prevRod=rods[lastIdx-1];\
+    const xTarget=totalLength-pitL/2;\
+    const zTarget=getGround(xTarget)-pitD*startRatio;\
+    if(prevRod.x>=xTarget-0.05)return;\
+    const dx=xTarget-prevRod.x;\
+    const dz=zTarget-prevRod.z;\
+    if(dx<=0.01)return;\
+    let angRad=Math.atan2(dz,dx);\
+    let angDeg=angRad*180/Math.PI;\
+    if(State.angleLimits)\{\
+      if(angDeg>State.maxExitAngle)\{angDeg=State.maxExitAngle;angRad=angDeg*Math.PI/180;\}\
+      const prevDeg=Geometry.rodAngleDeg(prevRod);\
+      const diff=angDeg-prevDeg;\
+      if(Math.abs(diff)>State.maxBendAngle)\{angDeg=prevDeg+Math.sign(diff)*State.maxBendAngle;angRad=angDeg*Math.PI/180;\}\
+    \}\
+    const angPct=Math.tan(angRad)*100;\
+    const newLen=dx/Math.cos(angRad);\
+    lastRod.x=prevRod.x+newLen*Math.cos(angRad);\
+    lastRod.z=prevRod.z+newLen*Math.sin(angRad);\
+    lastRod.slopeDeg=angDeg;lastRod.slopePct=angPct;lastRod.len=newLen;\
+    lastRod.depth=getGround(lastRod.x)-(lastRod.z+pipeR);\
+    const inputs=document.querySelectorAll('#rodsContainer input');\
+    if(inputs.length>0)inputs[inputs.length-1].value=slopeUnit==='pct'?angPct.toFixed(2):angDeg.toFixed(2);\
+  \},\
+\
+  updateStats()\{\
+    try\{\
+      const rods=State.rods,utils=State.utils;\
+      let maxDepth=0;rods.forEach(r=>\{if(r.depth>maxDepth)maxDepth=r.depth;\});\
+      let minClearance=Infinity;utils.forEach(u=>\{if(u.clearance<minClearance)minClearance=u.clearance;\});\
+      const hasViol=State.utilsViolations.length>0;\
+      Utils.$('statLength').textContent=Utils.fmt(State.totalLength,2)+' \uc0\u1084 ';\
+      Utils.$('statDepth').textContent=Utils.fmt(maxDepth,2)+' \uc0\u1084 ';\
+      Utils.$('statClearance').textContent=isFinite(minClearance)?Utils.fmt(minClearance,2)+' \uc0\u1084 ':'\'97';\
+      Utils.$('statUtils').textContent=utils.length;\
+      Utils.$('statRods').textContent=rods.length>0?(rods.length-1):0;\
+      const aIn=rods.length>1?Geometry.rodAngleDeg(rods[1]):0;\
+      const aOut=rods.length>2?Geometry.rodAngleDeg(rods[rods.length-1]):0;\
+      let maxB=0;\
+      for(let i=1;i<rods.length-1;i++)\{const d=Geometry.bendAngle(rods[i],rods[i+1]);if(d>maxB)maxB=d;\}\
+      Utils.$('statAlphaIn').textContent=rods.length>1?Utils.fmt(aIn,1)+'\'b0':'\'97';\
+      Utils.$('statAlphaOut').textContent=rods.length>2?Utils.fmt(aOut,1)+'\'b0':'\'97';\
+      Utils.$('statMaxBend').textContent=rods.length>2?Utils.fmt(maxB,1)+'\'b0':'\'97';\
+      const rc=Utils.$('statClearance').closest('.stat-row');if(rc)rc.classList.toggle('warn',hasViol||minClearance<1.5);\
+      const ri=Utils.$('statAlphaIn').closest('.stat-row');if(ri)ri.classList.toggle('warn',State.angleLimits&&aIn>State.maxEntryAngle+1e-6);\
+      const ro=Utils.$('statAlphaOut').closest('.stat-row');if(ro)ro.classList.toggle('warn',State.angleLimits&&aOut>State.maxExitAngle+1e-6);\
+      const rb=Utils.$('statMaxBend').closest('.stat-row');if(rb)rb.classList.toggle('warn',State.angleLimits&&maxB>State.maxBendAngle+1e-6);\
+      Utils.$('statusScale').textContent='1:'+State.scale;\
+    \}catch(e)\{\}\
+  \},\
+\
+  validateInputs()\{\
+    const errors=[];\
+    const totalLength=Utils.num(Utils.$('totalLength').value,100);\
+    const pitL=Utils.num(Utils.$('pitL').value,1.5);\
+    if(totalLength<5)errors.push('\uc0\u1044 \u1083 \u1080 \u1085 \u1072  \u1087 \u1077 \u1088 \u1077 \u1093 \u1086 \u1076 \u1072  < 5 \u1084 ');\
+    if(2*pitL>=totalLength)errors.push('\uc0\u1055 \u1088 \u1080 \u1103 \u1084 \u1082 \u1080  \u1087 \u1077 \u1088 \u1077 \u1082 \u1088 \u1099 \u1074 \u1072 \u1102 \u1090 \u1089 \u1103  (2\'d7pitL \u8805  totalLength)');\
+    const groundPts=Actions.readGround();\
+    if(groundPts.length<2)errors.push('\uc0\u1053 \u1091 \u1078 \u1085 \u1086  \u8805  2 \u1090 \u1086 \u1095 \u1082 \u1080  \u1088 \u1077 \u1083 \u1100 \u1077 \u1092 \u1072 ');\
+    return errors;\
+  \},\
+\
+  autoBuild()\{\
+    try\{\
+      Utils.showLoading(true);\
+      setTimeout(()=>\{try\{Actions._autoBuildImpl();\}finally\{Utils.showLoading(false);\}\},30);\
+    \}catch(e)\{Utils.showLoading(false);alert('\uc0\u1054 \u1096 \u1080 \u1073 \u1082 \u1072 : '+e.message);console.error(e);\}\
+  \},\
+\
+  _autoBuildImpl()\{\
+    // \uc0\u1042 \u1072 \u1083 \u1080 \u1076 \u1072 \u1094 \u1080 \u1103 \
+    const inputErrors=Actions.validateInputs();\
+    if(inputErrors.length>0)\{Actions._showDiag(inputErrors,'error');alert('\uc0\u1055 \u1088 \u1086 \u1074 \u1077 \u1088 \u1100 \u1090 \u1077  \u1074 \u1093 \u1086 \u1076 \u1085 \u1099 \u1077  \u1076 \u1072 \u1085 \u1085 \u1099 \u1077 :\\n'+inputErrors.join('\\n'));return;\}\
+\
+    const totalLength=Math.max(0.1,Utils.num(Utils.$('totalLength').value,100));\
+    const rodLen=Utils.num(Utils.$('rodLen').value,3);\
+    const pitL=Utils.num(Utils.$('pitL').value,1.5);\
+    const pitD=Utils.num(Utils.$('pitD').value,1.5);\
+    const pipeD=State.pipeD,pipeR=pipeD/2;\
+    const startPct=Utils.num(Utils.$('startDepthPct').value,100);\
+    const startRatio=Utils.clamp(startPct/100,0,1);\
+    const isDegrees=Utils.$('slopeUnit').value==='deg';\
+    const useAngles=!!Utils.$('angleLimitsCheckbox').checked;\
+    const autoOptimize=!!Utils.$('autoOptimize').checked;\
+    const autoSnapLast=!!Utils.$('autoSnapLast').checked;\
+    const maxEntry=State.maxEntryAngle,maxExit=State.maxExitAngle,maxBend=State.maxBendAngle;\
+\
+    const groundPts=Actions.readGround();\
+    groundPts.sort((a,b)=>a.x-b.x);\
+    if(groundPts.length===0)groundPts.push(\{x:0,z:134\},\{x:totalLength,z:134\});\
+    const getGround=(x)=>Geometry.getGround(x,groundPts);\
+    const comms=Actions.readUtils();\
+\
+    const xStart=pitL;\
+    const xEnd=totalLength-pitL/2;\
+    const zStart=getGround(xStart)-pitD*startRatio;\
+    const zEnd=getGround(xEnd)-pitD*startRatio;\
+\
+    const manualClearance=Math.max(0.5,Utils.num(Utils.$('autoClearance').value,1.5));\
+    const manualMaxSlope=Utils.clamp(Utils.num(Utils.$('autoMaxSlope').value,12),1,45);\
+\
+    const baseOpts=\{xStart,xEnd,zStart,zEnd,pipeR,rodLen,pitL,pitD,startRatio,groundPts,comms,useAngles,maxEntry,maxExit,maxBend,autoSnapLast,totalLength,isDegrees\};\
+\
+    let result;\
+    let triedCount=0;\
+\
+    if(autoOptimize)\{\
+      Utils.showProgress(10);\
+      const clearanceCandidates=[];\
+      const clearanceBase=manualClearance;\
+      for(const delta of [0,0.5,1.0,-0.5,-0.75,-1.0])\{\
+        const v=Math.max(0.5,clearanceBase+delta);\
+        if(!clearanceCandidates.includes(v))clearanceCandidates.push(v);\
+      \}\
+\
+      let bestResult=null;\
+      let bestScore=Infinity;\
+\
+      outer:\
+      for(const clr of clearanceCandidates)\{\
+        const maxAllowedSlope=useAngles?Math.min(maxEntry,maxExit):45;\
+        const slopes=[];\
+        for(let s=4;s<=maxAllowedSlope;s+=2)slopes.push(s);\
+        if(!slopes.includes(maxAllowedSlope))slopes.push(maxAllowedSlope);\
+\
+        for(const slp of slopes)\{\
+          triedCount++;\
+          Utils.showProgress(10+Math.round((triedCount/(clearanceCandidates.length*slopes.length))*80));\
+          const r=TrajectorySolver.solve(\{...baseOpts,minClearance:clr,maxSlopeDeg:slp\});\
+          if(!r.slopes.length)continue;\
+          const score=(r.clearanceViol.length+r.angViol.length)*1000+Math.abs(Math.min(zStart,zEnd)-r.zRequired)*10+r.currentMaxSlope;\
+          if(score<bestScore)\{bestScore=score;bestResult=r;bestResult._clr=clr;\}\
+          if(r.feasible)\{bestResult=r;bestResult._clr=clr;break outer;\}\
+        \}\
+      \}\
+\
+      Utils.showProgress(100);\
+      result=bestResult;\
+      if(!result||!result.slopes.length)\{\
+        Actions._showDiag(['\uc0\u1053 \u1077  \u1091 \u1076 \u1072 \u1083 \u1086 \u1089 \u1100  \u1085 \u1072 \u1081 \u1090 \u1080  \u1088 \u1077 \u1096 \u1077 \u1085 \u1080 \u1077  \u1087 \u1088 \u1080  \u1083 \u1102 \u1073 \u1099 \u1093  \u1087 \u1072 \u1088 \u1072 \u1084 \u1077 \u1090 \u1088 \u1072 \u1093 '],'error');\
+        alert('\uc0\u1040 \u1074 \u1090 \u1086 \u1087 \u1086 \u1089 \u1090 \u1088 \u1086 \u1077 \u1085 \u1080 \u1077  \u1085 \u1077  \u1089 \u1084 \u1086 \u1075 \u1083 \u1086  \u1085 \u1072 \u1081 \u1090 \u1080  \u1088 \u1077 \u1096 \u1077 \u1085 \u1080 \u1077 .');\
+        return;\
+      \}\
+    \}else\{\
+      result=TrajectorySolver.solve(\{...baseOpts,minClearance:manualClearance,maxSlopeDeg:manualMaxSlope\});\
+      if(!result||!result.slopes.length)\{Actions._showDiag(['\uc0\u1053 \u1077  \u1091 \u1076 \u1072 \u1083 \u1086 \u1089 \u1100  \u1087 \u1086 \u1089 \u1090 \u1088 \u1086 \u1080 \u1090 \u1100  \u1090 \u1088 \u1072 \u1077 \u1082 \u1090 \u1086 \u1088 \u1080 \u1102 '],'error');alert('\u1053 \u1077  \u1091 \u1076 \u1072 \u1083 \u1086 \u1089 \u1100  \u1087 \u1086 \u1089 \u1090 \u1088 \u1086 \u1080 \u1090 \u1100  \u1090 \u1088 \u1072 \u1077 \u1082 \u1090 \u1086 \u1088 \u1080 \u1102 .');return;\}\
+    \}\
+\
+    // \uc0\u1055 \u1088 \u1080 \u1084 \u1077 \u1085 \u1103 \u1077 \u1084 \
+    document.getElementById('rodsContainer').innerHTML='';\
+    result.slopes.forEach((v,i)=>\{\
+      const d=document.createElement('div');d.className='rod-box';\
+      d.innerHTML=`<label>\uc0\u8470 $\{i+1\}</label><input type="number" value="$\{v\}" step="0.01">`;\
+      document.getElementById('rodsContainer').appendChild(d);\
+    \});\
+    if(autoOptimize)\{\
+      Utils.$('autoClearance').value=result.minClearance;\
+      Utils.$('autoMaxSlope').value=result.currentMaxSlope.toFixed(1);\
+    \}\
+    Actions.build(false);\
+\
+    // \uc0\u1054 \u1090 \u1095 \u1105 \u1090 \
+    Actions._showAutoReport(result,\{totalLength,pitL,pitD,autoOptimize,useAngles,maxEntry,maxExit,maxBend,zStart,zEnd,getGround,triedCount\});\
+  \},\
+\
+  _showAutoReport(result,ctx)\{\
+    const \{totalLength,pitL,pitD,autoOptimize,useAngles,maxEntry,maxExit,maxBend,zStart,zEnd,getGround,triedCount\}=ctx;\
+    const aIn=result.slopes.length>0?Math.atan(result.slopes[0]/100)*180/Math.PI:0;\
+    const aOut=result.slopes.length>1?Math.atan(result.slopes[result.slopes.length-1]/100)*180/Math.PI:0;\
+    let mB=0;\
+    for(let i=1;i<result.slopes.length;i++)\{\
+      const a1=Math.atan(result.slopes[i-1]/100)*180/Math.PI,a2=Math.atan(result.slopes[i]/100)*180/Math.PI;\
+      mB=Math.max(mB,Math.abs(a2-a1));\
+    \}\
+\
+    const issues=[];\
+    result.clearanceViol.forEach(v=>issues.push(`\uc0\u10060  \'ab$\{v.type\}\'bb X=$\{v.x.toFixed(1)\}\u1084 : \u916 h=$\{v.clearance.toFixed(2)\}\u1084  < $\{result.minClearance\}\u1084 `));\
+    result.angViol.forEach(v=>\{\
+      if(v.kind==='entry')issues.push(`\uc0\u10060  \u945 \u1074 \u1093 =$\{v.value.toFixed(1)\}\'b0 > $\{v.limit\}\'b0`);\
+      else if(v.kind==='exit')issues.push(`\uc0\u10060  \u945 \u1074 \u1099 \u1093 =$\{v.value.toFixed(1)\}\'b0 > $\{v.limit\}\'b0`);\
+      else issues.push(`\uc0\u10060  \u1048 \u1079 \u1075 \u1080 \u1073  #$\{v.at\}: $\{v.value.toFixed(1)\}\'b0 > $\{v.limit\}\'b0`);\
+    \});\
+\
+    let msg=`\uc0\u9989  \u1040 \u1074 \u1090 \u1086 \u1087 \u1086 \u1089 \u1090 \u1088 \u1086 \u1077 \u1085 \u1080 \u1077  \u1074 \u1099 \u1087 \u1086 \u1083 \u1085 \u1077 \u1085 \u1086 \\n\\n`;\
+    msg+=`\uc0\u1056 \u1077 \u1078 \u1080 \u1084 : $\{autoOptimize?'\u9881 \u65039  \u1072 \u1074 \u1090 \u1086 -\u1074 \u1099 \u1073 \u1086 \u1088 ':'\u9995  \u1088 \u1091 \u1095 \u1085 \u1099 \u1077 '\}\\n`;\
+    if(autoOptimize&&triedCount)msg+=`\uc0\u1055 \u1077 \u1088 \u1077 \u1073 \u1088 \u1072 \u1085 \u1086  \u1074 \u1072 \u1088 \u1080 \u1072 \u1085 \u1090 \u1086 \u1074 : $\{triedCount\}\\n`;\
+    msg+=`\uc0\u1064 \u1090 \u1072 \u1085 \u1075 : $\{result.slopes.length\}\\n`;\
+    msg+=`\uc0\u1043 \u1083 \u1091 \u1073 \u1080 \u1085 \u1072  \u1086 \u1089 \u1080 : $\{(Math.min(zStart,zEnd)-result.zRequired).toFixed(2)\} \u1084 \\n`;\
+    msg+=`\uc0\u1057 \u1087 \u1091 \u1089 \u1082 : $\{result.descentLen.toFixed(1)\} \u1084  \'b7 \u1043 \u1086 \u1088 \u1080 \u1079 \u1086 \u1085 \u1090 : $\{Math.max(0,result.horizLen).toFixed(1)\} \u1084  \'b7 \u1055 \u1086 \u1076 \u1098 \u1105 \u1084 : $\{result.ascentLen.toFixed(1)\} \u1084 \\n`;\
+    msg+=`\uc0\u1047 \u1072 \u1079 \u1086 \u1088 : $\{result.minClearance.toFixed(2)\} \u1084  \'b7 \u1059 \u1082 \u1083 \u1086 \u1085 : $\{result.currentMaxSlope.toFixed(1)\}\'b0\\n`;\
+    msg+=`\uc0\u1048 \u1090 \u1077 \u1088 \u1072 \u1094 \u1080 \u1081 : $\{result.iter\}\\n`;\
+    if(useAngles)msg+=`\\n\uc0\u55357 \u56528  \u945 \u1074 \u1093 =$\{aIn.toFixed(1)\}\'b0 (\u8804 $\{maxEntry\}\'b0) \'b7 \u945 \u1074 \u1099 \u1093 =$\{aOut.toFixed(1)\}\'b0 (\u8804 $\{maxExit\}\'b0) \'b7 \u1084 \u1072 \u1082 \u1089 . \u1080 \u1079 \u1075 \u1080 \u1073 =$\{mB.toFixed(1)\}\'b0 (\u8804 $\{maxBend\}\'b0)\\n`;\
+    if(result.warnings.length>0)msg+=`\\n\uc0\u9888 \u65039  $\{result.warnings.join('\\n')\}`;\
+    msg+=issues.length>0?`\\n$\{issues.join('\\n')\}`:`\\n\uc0\u9989  \u1042 \u1089 \u1077  \u1082 \u1086 \u1084 \u1084 \u1091 \u1085 \u1080 \u1082 \u1072 \u1094 \u1080 \u1080  \u1087 \u1077 \u1088 \u1077 \u1082 \u1088 \u1099 \u1090 \u1099  \u1089  \u1079 \u1072 \u1079 \u1086 \u1088 \u1086 \u1084  \u8805  $\{result.minClearance.toFixed(2)\} \u1084 `;\
+\
+    const info=Utils.$('autoInfo');\
+    info.textContent=msg;\
+    info.style.display='block';\
+    info.classList.remove('has-warnings','has-errors');\
+    const hasErr=result.clearanceViol.length>0||result.angViol.length>0;\
+    if(hasErr)info.classList.add('has-errors');\
+    else if(result.warnings.length>0)info.classList.add('has-warnings');\
+\
+    // \uc0\u1044 \u1080 \u1072 \u1075 \u1085 \u1086 \u1089 \u1090 \u1080 \u1082 \u1072 \
+    if(hasErr)\{\
+      Actions._showDiag(issues,'error');\
+      Utils.setStatus(`\uc0\u1040 \u1074 \u1090 \u1086 \u1087 \u1086 \u1089 \u1090 \u1088 \u1086 \u1077 \u1085 \u1080 \u1077 : $\{issues.length\} \u1085 \u1072 \u1088 \u1091 \u1096 \u1077 \u1085 \u1080 \u1081 `,'danger');\
+    \}else if(result.warnings.length>0)\{\
+      Actions._showDiag(result.warnings,'warn');\
+      Utils.setStatus('\uc0\u1040 \u1074 \u1090 \u1086 \u1087 \u1086 \u1089 \u1090 \u1088 \u1086 \u1077 \u1085 \u1080 \u1077  \u1074 \u1099 \u1087 \u1086 \u1083 \u1085 \u1077 \u1085 \u1086  \u1089  \u1087 \u1088 \u1077 \u1076 \u1091 \u1087 \u1088 \u1077 \u1078 \u1076 \u1077 \u1085 \u1080 \u1103 \u1084 \u1080 ','warn');\
+    \}else\{\
+      Actions._showDiag(['\uc0\u1042 \u1089 \u1077  \u1086 \u1075 \u1088 \u1072 \u1085 \u1080 \u1095 \u1077 \u1085 \u1080 \u1103  \u1089 \u1086 \u1073 \u1083 \u1102 \u1076 \u1077 \u1085 \u1099 '],'ok');\
+      Utils.setStatus('\uc0\u1040 \u1074 \u1090 \u1086 \u1087 \u1086 \u1089 \u1090 \u1088 \u1086 \u1077 \u1085 \u1080 \u1077  \u1074 \u1099 \u1087 \u1086 \u1083 \u1085 \u1077 \u1085 \u1086 ','ok');\
+    \}\
+  \},\
+\
+  _showDiag(items,kind='ok')\{\
+    const el=Utils.$('diagPanel');\
+    if(!el)return;\
+    if(!items||items.length===0)\{el.style.display='none';return;\}\
+    el.style.display='block';\
+    el.className='diag-panel '+(kind==='error'?'error':kind==='warn'?'':kind==='ok'?'ok':'');\
+    const title=kind==='error'?'\uc0\u10060  \u1053 \u1072 \u1088 \u1091 \u1096 \u1077 \u1085 \u1080 \u1103 ':kind==='warn'?'\u9888 \u65039  \u1047 \u1072 \u1084 \u1077 \u1095 \u1072 \u1085 \u1080 \u1103 ':'\u9989  \u1055 \u1088 \u1086 \u1074 \u1077 \u1088 \u1082 \u1072 ';\
+    const hint=kind==='error'?'\uc0\u1059 \u1089 \u1090 \u1088 \u1072 \u1085 \u1080 \u1090 \u1077  \u1085 \u1072 \u1088 \u1091 \u1096 \u1077 \u1085 \u1080 \u1103  \u1076 \u1083 \u1103  \u1089 \u1076 \u1072 \u1095 \u1080  \u1087 \u1088 \u1086 \u1077 \u1082 \u1090 \u1072 ':kind==='warn'?'\u1055 \u1088 \u1086 \u1077 \u1082 \u1090  \u1084 \u1086 \u1078 \u1085 \u1086  \u1089 \u1076 \u1072 \u1090 \u1100 , \u1085 \u1086  \u1077 \u1089 \u1090 \u1100  \u1079 \u1072 \u1084 \u1077 \u1095 \u1072 \u1085 \u1080 \u1103 ':'\u1042 \u1089 \u1077  \u1087 \u1072 \u1088 \u1072 \u1084 \u1077 \u1090 \u1088 \u1099  \u1074  \u1085 \u1086 \u1088 \u1084 \u1077 ';\
+    el.innerHTML=`<div class="diag-title"><span>$\{title\}</span><span style="font-size:10px;opacity:.7">$\{hint\}</span></div>`+\
+      items.map(it=>`<div class="diag-item">$\{Utils.escapeHtml(it)\}</div>`).join('');\
+  \},\
+\
+  confirmGroundPoint()\{\
+    const p=Utils.$('groundPopup');\
+    if(!p.classList.contains('open'))return;\
+    const x=Utils.num(Utils.$('gpX').value,NaN);\
+    const z=Utils.num(Utils.$('gpZ').value,NaN);\
+    const rz=Utils.num(Utils.$('gpRedZ').value,z);\
+    if(isNaN(x)||isNaN(z))\{alert('\uc0\u1042 \u1074 \u1077 \u1076 \u1080 \u1090 \u1077  \u1082 \u1086 \u1088 \u1088 \u1077 \u1082 \u1090 \u1085 \u1099 \u1077  \u1079 \u1085 \u1072 \u1095 \u1077 \u1085 \u1080 \u1103 ');return;\}\
+    const tL=Utils.num(Utils.$('totalLength').value,100);\
+    if(x<0||x>tL)\{alert(`X \uc0\u1076 \u1086 \u1083 \u1078 \u1085 \u1086  \u1073 \u1099 \u1090 \u1100  0\'85$\{tL\} \u1084 `);return;\}\
+    UI.addGroundRowRaw(x,z,isNaN(rz)?z:rz,false);\
+    p.classList.remove('open');\
+    State.pendingGroundPoint=null;\
+    Actions.build();\
+  \},\
+  cancelGroundPoint()\{Utils.$('groundPopup').classList.remove('open');State.pendingGroundPoint=null;\},\
+  undo()\{History.undo();\},\
+  redo()\{History.redo();\}\
+\};\
+\
+/* ========== RENDERER ========== */\
+const Renderer = \{\
+  LINE:\{thick:2.0,thin:0.7,axis:0.9,hidden:[6,4],center:[14,4,3,4]\},\
+  draw(\{sf\})\{\
+    const canvas=Utils.$('c'),ctx=canvas.getContext('2d');\
+    const rods=State.rods,groundPts=State.groundPts,utils=State.utils;\
+    const mapX=State.mapX,mapY=State.mapY;\
+    const zMin=State.zMin,zMax=State.zMax;\
+    const pipeR=State.pipeR;\
+    const baseW=State.baseWidth,baseH=State.baseHeight;\
+    const totalLength=State.totalLength;\
+    const getGround=(x)=>Geometry.getGround(x,groundPts);\
+    const PAD=State.PAD,pxPerMeter=State.pxPerMeter;\
+    const isPrinting=State.printMode,scale=State.scale;\
+    ctx.setTransform(sf,0,0,sf,0,0);\
+    ctx.clearRect(0,0,baseW,baseH);\
+    const gridStep=scale===100?1:scale===200?2:5;\
+    const majorStep=gridStep*5;\
+    for(let x=0;x<=totalLength+1e-6;x+=gridStep)\{\
+      const px=mapX(x),maj=Math.abs(x%majorStep)<1e-6;\
+      ctx.strokeStyle=maj?'#9ca3af':'#e5e7eb';\
+      ctx.lineWidth=maj?this.LINE.thin*1.5:this.LINE.thin;\
+      ctx.beginPath();ctx.moveTo(px,PAD.top);ctx.lineTo(px,baseH-PAD.bottom);ctx.stroke();\
+    \}\
+    for(let z=Math.ceil(zMin/gridStep)*gridStep;z<=zMax;z+=gridStep)\{\
+      const py=mapY(z),maj=Math.abs(z%majorStep)<1e-6;\
+      ctx.strokeStyle=maj?'#9ca3af':'#e5e7eb';\
+      ctx.lineWidth=maj?this.LINE.thin*1.5:this.LINE.thin;\
+      ctx.beginPath();ctx.moveTo(PAD.left,py);ctx.lineTo(baseW-PAD.right,py);ctx.stroke();\
+    \}\
+    for(let z=Math.ceil(zMin/gridStep)*gridStep;z<=zMax;z+=gridStep)\{\
+      const py=mapY(z),maj=Math.abs(z%majorStep)<1e-6;\
+      if(!maj&&gridStep>1)continue;\
+      const label=z.toFixed(2).replace('.',',');\
+      ctx.font=maj?'bold 11px Consolas, monospace':'9px Consolas, monospace';\
+      const tw=ctx.measureText(label).width;\
+      const boxX=PAD.left-14-tw-6;\
+      ctx.fillStyle='rgba(255,255,255,0.95)';ctx.fillRect(boxX,py-8,tw+10,16);\
+      ctx.strokeStyle=maj?'#374151':'#d1d5db';ctx.lineWidth=maj?0.9:0.5;ctx.strokeRect(boxX,py-8,tw+10,16);\
+      ctx.fillStyle='#111827';ctx.textAlign='right';ctx.textBaseline='middle';\
+      ctx.fillText(label,PAD.left-18,py);\
+    \}\
+    ctx.textBaseline='alphabetic';\
+    ctx.font='bold 10px Arial';ctx.textAlign='center';\
+    const pstep=totalLength>200?50:totalLength>100?20:10;\
+    for(let p=0;p<=totalLength+1e-6;p+=pstep)\{\
+      const px=mapX(p);\
+      const pk=Math.floor(p/100),rest=Math.round(p-pk*100);\
+      ctx.fillStyle='#111827';\
+      ctx.fillText(`\uc0\u1055 \u1050 $\{pk\}+$\{String(rest).padStart(2,'0')\}`,px,58);\
+      ctx.beginPath();ctx.moveTo(px,62);ctx.lineTo(px,66);\
+      ctx.strokeStyle='#111827';ctx.lineWidth=this.LINE.thin;ctx.stroke();\
+    \}\
+    const yTopLine=PAD.top-30;\
+    ctx.beginPath();\
+    ctx.moveTo(mapX(0),mapY(getGround(0)));\
+    ctx.lineTo(mapX(0),mapY(getGround(0)-State.pitD));\
+    ctx.lineTo(mapX(State.pitL),mapY(getGround(0)-State.pitD));\
+    ctx.lineTo(mapX(State.pitL),mapY(getGround(State.pitL)));\
+    for(const p of groundPts)\{if(p.x>State.pitL&&p.x<totalLength-State.pitL)ctx.lineTo(mapX(p.x),mapY(p.z));\}\
+    ctx.lineTo(mapX(totalLength-State.pitL),mapY(getGround(totalLength-State.pitL)));\
+    ctx.lineTo(mapX(totalLength-State.pitL),mapY(getGround(totalLength)-State.pitD));\
+    ctx.lineTo(mapX(totalLength),mapY(getGround(totalLength)-State.pitD));\
+    ctx.lineTo(mapX(totalLength),mapY(getGround(totalLength)));\
+    ctx.lineTo(mapX(totalLength),yTopLine);\
+    ctx.lineTo(mapX(0),yTopLine);\
+    ctx.closePath();\
+    ctx.fillStyle='rgba(255,255,255,0.82)';ctx.fill();\
+    ctx.save();ctx.clip();ctx.strokeStyle='#d1d5db';ctx.lineWidth=this.LINE.thin;\
+    for(let i=-baseH;i<baseW;i+=12)\{ctx.beginPath();ctx.moveTo(i,yTopLine);ctx.lineTo(i+baseH,yTopLine+baseH);ctx.stroke();\}\
+    ctx.restore();\
+    if(groundPts.length>1)\{\
+      ctx.beginPath();\
+      ctx.moveTo(mapX(groundPts[0].x),mapY(groundPts[0].redZ));\
+      for(let i=1;i<groundPts.length;i++)ctx.lineTo(mapX(groundPts[i].x),mapY(groundPts[i].redZ));\
+      ctx.strokeStyle='#dc2626';ctx.lineWidth=this.LINE.thin*1.4;\
+      ctx.setLineDash(this.LINE.hidden);ctx.stroke();ctx.setLineDash([]);\
+    \}\
+    ctx.beginPath();\
+    ctx.moveTo(mapX(0),mapY(getGround(0)));\
+    ctx.lineTo(mapX(0),mapY(getGround(0)-State.pitD));\
+    ctx.lineTo(mapX(State.pitL),mapY(getGround(0)-State.pitD));\
+    ctx.lineTo(mapX(State.pitL),mapY(getGround(State.pitL)));\
+    for(const p of groundPts)\{if(p.x>State.pitL&&p.x<totalLength-State.pitL)ctx.lineTo(mapX(p.x),mapY(p.z));\}\
+    ctx.lineTo(mapX(totalLength-State.pitL),mapY(getGround(totalLength-State.pitL)));\
+    ctx.lineTo(mapX(totalLength-State.pitL),mapY(getGround(totalLength)-State.pitD));\
+    ctx.lineTo(mapX(totalLength),mapY(getGround(totalLength)-State.pitD));\
+    ctx.lineTo(mapX(totalLength),mapY(getGround(totalLength)));\
+    ctx.strokeStyle='#111827';ctx.lineWidth=this.LINE.thick;ctx.stroke();\
+    this.pitDimensions(mapX(0),mapX(State.pitL),mapY(getGround(0)),mapY(getGround(0)-State.pitD),'\uc0\u1056 \u1072 \u1073 \u1086 \u1095 \u1080 \u1081  \u1087 \u1088 \u1080 \u1103 \u1084 \u1086 \u1082 ',State.pitL,State.pitD);\
+    this.pitDimensions(mapX(totalLength-State.pitL),mapX(totalLength),mapY(getGround(totalLength)),mapY(getGround(totalLength)-State.pitD),'\uc0\u1055 \u1088 \u1080 \u1105 \u1084 \u1085 \u1099 \u1081  \u1087 \u1088 \u1080 \u1103 \u1084 \u1086 \u1082 ',State.pitL,State.pitD);\
+    this.exitNode(mapX(totalLength),mapY(getGround(totalLength)),mapY(getGround(totalLength)-State.pitD));\
+    if(rods.length>1)\{\
+      ctx.beginPath();\
+      ctx.moveTo(mapX(rods[0].x),mapY(rods[0].z+pipeR));\
+      for(let i=1;i<rods.length;i++)ctx.lineTo(mapX(rods[i].x),mapY(rods[i].z+pipeR));\
+      for(let i=rods.length-1;i>=0;i--)ctx.lineTo(mapX(rods[i].x),mapY(rods[i].z-pipeR));\
+      ctx.closePath();\
+      ctx.fillStyle='rgba(37,99,235,0.12)';ctx.fill();\
+      ctx.beginPath();\
+      ctx.moveTo(mapX(rods[0].x),mapY(rods[0].z+pipeR));\
+      for(let i=1;i<rods.length;i++)ctx.lineTo(mapX(rods[i].x),mapY(rods[i].z+pipeR));\
+      ctx.moveTo(mapX(rods[0].x),mapY(rods[0].z-pipeR));\
+      for(let i=1;i<rods.length;i++)ctx.lineTo(mapX(rods[i].x),mapY(rods[i].z-pipeR));\
+      ctx.strokeStyle='#2563eb';ctx.lineWidth=this.LINE.thick;ctx.stroke();\
+      ctx.beginPath();\
+      ctx.moveTo(mapX(rods[0].x),mapY(rods[0].z));\
+      for(let i=1;i<rods.length;i++)ctx.lineTo(mapX(rods[i].x),mapY(rods[i].z));\
+      ctx.strokeStyle='#2563eb';ctx.lineWidth=this.LINE.axis;\
+      ctx.setLineDash(this.LINE.center);ctx.stroke();ctx.setLineDash([]);\
+    \}\
+    if(rods.length>1)\{\
+      const aIn=Math.atan2(rods[1].z-rods[0].z,rods[1].x-rods[0].x)*180/Math.PI;\
+      const aOut=rods.length>2?Math.atan2(rods[rods.length-1].z-rods[rods.length-2].z,rods[rods.length-1].x-rods[rods.length-2].x)*180/Math.PI:0;\
+      this.angleLabel(mapX(rods[0].x),mapY(rods[0].z),`\uc0\u945 \u1074 \u1093  = $\{aIn.toFixed(1)\}\'b0`,-1);\
+      if(rods.length>2)this.angleLabel(mapX(rods[rods.length-1].x),mapY(rods[rods.length-1].z),`\uc0\u945 \u1074 \u1099 \u1093  = $\{aOut.toFixed(1)\}\'b0`,1);\
+    \}\
+    const angViol=\{\};\
+    if(State.angleLimits&&State.angleViolations)\{\
+      State.angleViolations.forEach(v=>\{\
+        if(v.kind==='entry')angViol[1]=v;\
+        else if(v.kind==='exit')angViol[rods.length-1]=v;\
+        else if(v.kind==='bend')angViol[v.at]=v;\
+      \});\
+    \}\
+    rods.forEach((r,idx)=>\{\
+      const px=mapX(r.x),py=mapY(r.z);\
+      const isD=idx===State.draggedNodeIndex,v=angViol[idx];\
+      ctx.beginPath();ctx.arc(px,py,isD?6:4,0,Math.PI*2);\
+      ctx.fillStyle=v?'#dc2626':(isD?'#dc2626':'#2563eb');\
+      if(v)\{ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();\}\
+      ctx.fill();\
+      if(idx>0)\{\
+        const tY=py+pipeR*pxPerMeter+15;\
+        const t1=`i=$\{r.slopePct>0?'+':''\}$\{r.slopePct.toFixed(1)\}%`;\
+        const t2=`h=$\{r.depth.toFixed(2)\}\uc0\u1084 `;\
+        ctx.font='bold 10px Arial';ctx.textAlign='center';\
+        const mw=Math.max(ctx.measureText(t1).width,ctx.measureText(t2).width);\
+        ctx.fillStyle=v?'rgba(254,226,226,0.95)':'rgba(255,255,255,0.92)';\
+        ctx.fillRect(px-mw/2-4,tY-10,mw+8,24);\
+        ctx.strokeStyle=v?'#dc2626':'#d1d5db';ctx.lineWidth=v?1.5:0.5;\
+        ctx.strokeRect(px-mw/2-4,tY-10,mw+8,24);\
+        ctx.fillStyle=v?'#dc2626':'#2563eb';ctx.fillText(t1,px,tY);\
+        ctx.fillStyle=v?'#7f1d1d':'#374151';ctx.fillText(t2,px,tY+12);\
+        if(v)\{\
+          ctx.font='bold 9px Arial';ctx.fillStyle='#dc2626';\
+          const txt=v.kind==='bend'?`\uc0\u916 \u945 =$\{v.value.toFixed(1)\}\'b0>$\{v.limit\}\'b0`:`\u945 =$\{v.value.toFixed(1)\}\'b0>$\{v.limit\}\'b0`;\
+          ctx.fillText(txt,px,py-14);\
+        \}else if(r.radius&&r.radius<5000)\{\
+          ctx.font='bold 9px Arial';ctx.fillStyle='#16a34a';\
+          ctx.fillText(`R=$\{r.radius.toFixed(0)\}\uc0\u1084 `,px,py-12);\
+        \}\
+      \}\
+    \});\
+    if(Utils.$('groundEditCheckbox').checked)\{\
+      groundPts.forEach((p,i)=>\{\
+        const px=mapX(p.x),py=mapY(p.z);\
+        ctx.beginPath();ctx.arc(px,py,i===State.draggedGroundIndex?8:6,0,Math.PI*2);\
+        ctx.fillStyle=i===State.draggedGroundIndex?'#ea580c':'#f59e0b';\
+        ctx.strokeStyle='#111827';ctx.lineWidth=1.2;ctx.fill();ctx.stroke();\
+        ctx.beginPath();\
+        ctx.moveTo(px-2,py-2);ctx.lineTo(px+2,py+2);\
+        ctx.moveTo(px+2,py-2);ctx.lineTo(px-2,py+2);\
+        ctx.strokeStyle='#fff';ctx.lineWidth=1;ctx.stroke();\
+      \});\
+    \}\
+    utils.forEach(u=>\{\
+      if(u.x<0||u.x>totalLength)return;\
+      const px=mapX(u.x),pyUtil=mapY(u.centerZ);\
+      const sfp=40;\
+      const pw=Math.max(10,u.d*sfp),ph=Math.max(10,(u.h>0?u.h:u.d)*sfp);\
+      const isD=u.uid===State.draggedUtilId;\
+      if(!isPrinting)\{\
+        const rZone=(1.5+u.vertRadius)*pxPerMeter;\
+        ctx.beginPath();ctx.arc(px,pyUtil,rZone,0,Math.PI*2);\
+        ctx.fillStyle=u.clearance<1.5?'rgba(220,38,38,0.08)':'rgba(234,88,12,0.05)';\
+        ctx.fill();\
+        ctx.strokeStyle=u.clearance<1.5?'rgba(220,38,38,0.75)':'rgba(234,88,12,0.6)';\
+        ctx.lineWidth=1.5;ctx.setLineDash(this.LINE.hidden);ctx.stroke();ctx.setLineDash([]);\
+      \}\
+      ctx.beginPath();\
+      if(u.h>0)ctx.rect(px-pw/2,pyUtil-ph/2,pw,ph);\
+      else ctx.arc(px,pyUtil,ph/2,0,Math.PI*2);\
+      ctx.strokeStyle=isD?'#ea580c':'#111827';\
+      ctx.lineWidth=isD?2.5:1.4;\
+      ctx.setLineDash(this.LINE.hidden);ctx.stroke();ctx.setLineDash([]);\
+      ctx.fillStyle=isD?'#fed7aa':'#fef3c7';ctx.fill();\
+      if(isD)\{\
+        ctx.save();\
+        ctx.strokeStyle='#ea580c';ctx.lineWidth=2;ctx.setLineDash([8,4]);\
+        if(u.h>0)ctx.strokeRect(px-pw/2-5,pyUtil-ph/2-5,pw+10,ph+10);\
+        else\{ctx.beginPath();ctx.arc(px,pyUtil,ph/2+5,0,Math.PI*2);ctx.stroke();\}\
+        ctx.restore();\
+      \}\
+      const oy=-ph/2-20-((u.x*10)%3)*15;\
+      const ox=40+((u.x*10)%2)*20;\
+      ctx.beginPath();\
+      ctx.moveTo(px,pyUtil-ph/2);\
+      ctx.lineTo(px+ox/2,pyUtil+oy);\
+      ctx.lineTo(px+ox,pyUtil+oy);\
+      ctx.strokeStyle='#111827';ctx.lineWidth=this.LINE.thin;ctx.stroke();\
+      ctx.textAlign='left';ctx.fillStyle='#111827';ctx.font='bold 12px Arial';\
+      const refText=u.ref==='bottom'?'\uc0\u1083 \u1086 \u1090 \u1086 \u1082 ':u.ref==='top'?'\u1074 \u1077 \u1088 \u1093 ':'\u1086 \u1089 \u1100 ';\
+      const sizeText=u.h>0?`$\{(u.d*1000).toFixed(0)\}\'d7$\{(u.h*1000).toFixed(0)\}`:`\'d8$\{(u.d*1000).toFixed(0)\}`;\
+      ctx.fillText(`$\{u.type\} $\{u.mat\} $\{sizeText\} (\uc0\u1086 \u1090 \u1084 . $\{u.elev.toFixed(2)\} $\{refText\})`,px+ox+5,pyUtil+oy+4);\
+      if(u.clearance!==undefined)\{\
+        const pyRod=mapY(u.rodZ);\
+        const pyUE=pyUtil+(u.isUtilAbove?-ph/2:ph/2);\
+        const pyRE=pyRod+(u.isUtilAbove?-pipeR*pxPerMeter:pipeR*pxPerMeter);\
+        ctx.beginPath();\
+        ctx.moveTo(px,pyUE);ctx.lineTo(px,pyRE);\
+        ctx.strokeStyle=u.clearance<1.5?'#dc2626':'#374151';\
+        ctx.lineWidth=1.2;ctx.setLineDash([4,4]);ctx.stroke();ctx.setLineDash([]);\
+        const drawArrow=(x,y,dir)=>\{ctx.beginPath();ctx.moveTo(x-4,y+dir*6);ctx.lineTo(x,y);ctx.lineTo(x+4,y+dir*6);ctx.stroke();\};\
+        drawArrow(px,pyUE,u.isUtilAbove?-1:1);\
+        drawArrow(px,pyRE,u.isUtilAbove?1:-1);\
+        const midY=(pyUE+pyRE)/2;\
+        const txt=`\uc0\u916 h=$\{u.clearance.toFixed(2)\}\u1084 `;\
+        ctx.font='bold 11px Arial';\
+        const tw=ctx.measureText(txt).width;\
+        ctx.fillStyle='#fff';ctx.fillRect(px-tw-10,midY-8,tw+4,16);\
+        ctx.strokeStyle=u.clearance<1.5?'#dc2626':'#9ca3af';ctx.lineWidth=0.5;ctx.strokeRect(px-tw-10,midY-8,tw+4,16);\
+        ctx.fillStyle=u.clearance<1.5?'#dc2626':'#16a34a';\
+        ctx.textAlign='right';ctx.textBaseline='middle';\
+        ctx.fillText(txt,px-8,midY);\
+        ctx.textBaseline='alphabetic';\
+      \}\
+    \});\
+    const barM=scale===100?10:scale===200?20:50;\
+    const barPx=barM*pxPerMeter;\
+    const x0=PAD.left;\
+    const y0=baseH-PAD.bottom+18;\
+    ctx.font='bold 9px Arial';ctx.textAlign='center';ctx.fillStyle='#111827';\
+    ctx.fillText('0',x0,y0-3);\
+    ctx.fillText(`$\{barM\} \uc0\u1084 `,x0+barPx,y0-3);\
+    for(let i=0;i<10;i++)\{\
+      ctx.fillStyle=i%2===0?'#111827':'#fff';\
+      ctx.fillRect(x0+i*barPx/10,y0,barPx/10,5);\
+      ctx.strokeStyle='#111827';ctx.lineWidth=0.5;\
+      ctx.strokeRect(x0+i*barPx/10,y0,barPx/10,5);\
+    \}\
+    if(State.rulerStart)\{\
+      const p1=\{x:mapX(State.rulerStart.x),y:mapY(State.rulerStart.z)\};\
+      const endPt=State.rulerEnd||State.rulerMouse;\
+      if(endPt)\{\
+        const p2=\{x:mapX(endPt.x),y:mapY(endPt.z)\};\
+        const dx=endPt.x-State.rulerStart.x,dz=endPt.z-State.rulerStart.z;\
+        const L=Math.sqrt(dx*dx+dz*dz);\
+        ctx.strokeStyle='#db2777';ctx.lineWidth=2;ctx.setLineDash([6,4]);\
+        ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();ctx.setLineDash([]);\
+        const ang=Math.atan2(p2.y-p1.y,p2.x-p1.x);\
+        const arr=(x,y,dir)=>\{ctx.beginPath();ctx.moveTo(x+Math.cos(dir+Math.PI*0.85)*8,y+Math.sin(dir+Math.PI*0.85)*8);ctx.lineTo(x,y);ctx.lineTo(x+Math.cos(dir-Math.PI*0.85)*8,y+Math.sin(dir-Math.PI*0.85)*8);ctx.strokeStyle='#db2777';ctx.lineWidth=2;ctx.stroke();\};\
+        arr(p1.x,p1.y,ang);arr(p2.x,p2.y,ang+Math.PI);\
+        ctx.beginPath();ctx.arc(p2.x,p2.y,6,0,Math.PI*2);\
+        ctx.fillStyle='#db2777';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();\
+        const label=`L=$\{L.toFixed(2)\}\uc0\u1084  \'b7 \u916 X=$\{dx.toFixed(2)\}\u1084  \'b7 \u916 Z=$\{dz.toFixed(2)\}\u1084 `;\
+        ctx.font='bold 12px Arial';\
+        const tw=ctx.measureText(label).width;\
+        const midX=(p1.x+p2.x)/2,midY=(p1.y+p2.y)/2;\
+        const pp=ang+Math.PI/2;\
+        let lx=midX+Math.cos(pp)*22,ly=midY+Math.sin(pp)*22;\
+        lx=Utils.clamp(lx,PAD.left,baseW-PAD.right);\
+        ctx.fillStyle='rgba(219,39,119,0.95)';ctx.fillRect(lx-tw/2-8,ly-11,tw+16,22);\
+        ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';\
+        ctx.fillText(label,lx,ly);ctx.textBaseline='alphabetic';\
+      \}\
+      ctx.beginPath();ctx.arc(p1.x,p1.y,6,0,Math.PI*2);\
+      ctx.fillStyle='#db2777';ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();\
+    \}\
+    ctx.setTransform(1,0,0,1,0,0);\
+  \},\
+  angleLabel(x,y,text,dir)\{const ctx=Utils.$('c').getContext('2d');ctx.save();ctx.font='bold 10px Arial';ctx.fillStyle='#7f1d1d';ctx.textAlign='center';ctx.fillText(text,x+dir*35,y+dir*20);ctx.restore();\},\
+  exitNode(x,yG,yPB)\{\
+    const ctx=Utils.$('c').getContext('2d');\
+    const x0=x+20;\
+    ctx.fillStyle='#fff';ctx.strokeStyle='#111827';ctx.lineWidth=1.4;\
+    ctx.beginPath();ctx.arc(x0+30,yG-25,25,0,Math.PI*2);ctx.fillStyle='#cbd5e1';ctx.fill();ctx.stroke();\
+    ctx.beginPath();ctx.arc(x0+30,yG-25,15,0,Math.PI*2);ctx.fillStyle='#94a3b8';ctx.fill();ctx.stroke();\
+    ctx.beginPath();ctx.arc(x0+30,yG-25,4,0,Math.PI*2);ctx.fillStyle='#000';ctx.fill();\
+    ctx.beginPath();ctx.moveTo(x0+5,yG-25);ctx.quadraticCurveTo(x,yG-10,x,yPB+15);\
+    ctx.strokeStyle='#111827';ctx.lineWidth=this.LINE.thin;ctx.setLineDash(this.LINE.hidden);ctx.stroke();ctx.setLineDash([]);\
+  \},\
+  pitDimensions(x1,x2,yT,yB,label,pitL,pitD)\{\
+    const ctx=Utils.$('c').getContext('2d');\
+    ctx.beginPath();ctx.moveTo(x1,yB+15);ctx.lineTo(x2,yB+15);\
+    ctx.strokeStyle='#dc2626';ctx.lineWidth=this.LINE.thin;ctx.stroke();\
+    ctx.beginPath();ctx.moveTo(x1,yB+10);ctx.lineTo(x1,yB+20);ctx.stroke();\
+    ctx.beginPath();ctx.moveTo(x2,yB+10);ctx.lineTo(x2,yB+20);ctx.stroke();\
+    ctx.fillStyle='#dc2626';ctx.font='11px Arial';ctx.textAlign='center';\
+    ctx.fillText(pitL.toFixed(2)+'\uc0\u1084 ',(x1+x2)/2,yB+30);\
+    const isLeft=x1<State.baseWidth/2;\
+    const xD=isLeft?x1-15:x2+15;\
+    ctx.beginPath();ctx.moveTo(xD,yT);ctx.lineTo(xD,yB);ctx.stroke();\
+    ctx.beginPath();ctx.moveTo(xD-5,yT);ctx.lineTo(xD+5,yT);ctx.stroke();\
+    ctx.beginPath();ctx.moveTo(xD-5,yB);ctx.lineTo(xD+5,yB);ctx.stroke();\
+    ctx.save();ctx.translate(isLeft?xD-8:xD+8,(yT+yB)/2);ctx.rotate(-Math.PI/2);\
+    ctx.fillText(pitD.toFixed(2)+'\uc0\u1084 ',0,0);ctx.restore();\
+    ctx.fillStyle='#7c3aed';ctx.font='bold 12px Arial';\
+    ctx.fillText(label,(x1+x2)/2,yB+45);\
+  \},\
+  table(rods,unit,groundPts)\{\
+    const table=Utils.$('resultTable');\
+    table.innerHTML='';\
+    table.style.zoom=State.printMode?'':State.zoom;\
+    if(rods.length<=1)\{\
+      table.innerHTML=`<tr><td class="row-title" style="text-align:center;height:130px;color:#9ca3af">\uc0\u1055 \u1088 \u1086 \u1092 \u1080 \u1083 \u1100  \u1085 \u1077  \u1087 \u1086 \u1089 \u1090 \u1088 \u1086 \u1077 \u1085 . \u1053 \u1072 \u1078 \u1084 \u1080 \u1090 \u1077  \'ab\u1055 \u1086 \u1089 \u1090 \u1088 \u1086 \u1080 \u1090 \u1100  \u1072 \u1074 \u1090 \u1086 \u1084 \u1072 \u1090 \u1080 \u1095 \u1077 \u1089 \u1082 \u1080 \'bb.</td></tr>`;\
+      return;\
+    \}\
+    const count=rods.length-1;\
+    const ROW_H=26,COL_W=64;\
+    const getGround=(x)=>Geometry.getGround(x,groundPts);\
+    const trG=document.createElement('tr');trG.style.height=ROW_H+'px';\
+    const thG=document.createElement('th');thG.className='row-title';\
+    thG.textContent='\uc0\u1054 \u1090 \u1084 \u1077 \u1090 \u1082 \u1072  \u1087 \u1086 \u1074 \u1077 \u1088 \u1093 \u1085 \u1086 \u1089 \u1090 \u1080  \u1079 \u1077 \u1084 \u1083 \u1080 , \u1084 ';trG.appendChild(thG);\
+    for(let i=1;i<=count;i++)\{\
+      const td=document.createElement('td');td.style.width=COL_W+'px';\
+      td.textContent=Utils.fmt(getGround(rods[i].x),2);\
+      trG.appendChild(td);\
+    \}\
+    table.appendChild(trG);\
+    const rowsDef=[\
+      \{title:'\uc0\u1053 \u1086 \u1084 \u1077 \u1088  \u1073 \u1091 \u1088 \u1086 \u1074 \u1086 \u1081  \u1096 \u1090 \u1072 \u1085 \u1075 \u1080 ',key:'num'\},\
+      \{title:'\uc0\u1044 \u1083 \u1080 \u1085 \u1072  \u1089 \u1082 \u1074 \u1072 \u1078 \u1080 \u1085 \u1099 , \u1084 ',key:'len'\},\
+      \{title:'\uc0\u1056 \u1072 \u1089 \u1089 \u1090 \u1086 \u1103 \u1085 \u1080 \u1077  \u1087 \u1086  \u1089 \u1090 \u1074 \u1086 \u1088 \u1077 \u1085 \u1080 \u1102 , \u1084 ',key:'dist'\},\
+      \{title:'\uc0\u1043 \u1083 \u1091 \u1073 \u1080 \u1085 \u1072  \u1076 \u1086  \u1074 \u1077 \u1088 \u1093 \u1072  \u1089 \u1082 \u1074 \u1072 \u1078 \u1080 \u1085 \u1099 , \u1084 ',key:'depth'\},\
+      \{title:unit==='pct'?'\uc0\u1059 \u1082 \u1083 \u1086 \u1085  \u1096 \u1090 \u1072 \u1085 \u1075 \u1080 , %':'\u1059 \u1082 \u1083 \u1086 \u1085  \u1096 \u1090 \u1072 \u1085 \u1075 \u1080 , \'b0',key:unit==='pct'?'slopePct':'slopeDeg'\}\
+    ];\
+    rowsDef.forEach(ri=>\{\
+      const tr=document.createElement('tr');tr.style.height=ROW_H+'px';\
+      const th=document.createElement('th');th.className='row-title';th.textContent=ri.title;tr.appendChild(th);\
+      for(let i=1;i<=count;i++)\{\
+        const td=document.createElement('td');td.style.width=COL_W+'px';\
+        const val=rods[i][ri.key];\
+        td.textContent=ri.key==='num'?val:Utils.fmt(val,1);\
+        tr.appendChild(td);\
+      \}\
+      table.appendChild(tr);\
+    \});\
+    const trP=document.createElement('tr');trP.style.height=ROW_H+'px';\
+    const thP=document.createElement('th');thP.className='row-title';thP.textContent='\uc0\u1054 \u1073 \u1086 \u1079 \u1085 \u1072 \u1095 \u1077 \u1085 \u1080 \u1077  \u1090 \u1088 \u1091 \u1073 \u1099 ';trP.appendChild(thP);\
+    const tdP=document.createElement('td');tdP.colSpan=count;tdP.className='merged-cell';\
+    tdP.textContent=Utils.$('pipeDesc').value;\
+    trP.appendChild(tdP);table.appendChild(trP);\
+  \}\
+\};\
+\
+/* ========== IO ========== */\
+const IO = \{\
+  _collectData()\{\
+    Stamp.collect();\
+    return \{\
+      version:4,\
+      params:\{\
+        totalLength:Utils.$('totalLength').value,rodLen:Utils.$('rodLen').value,\
+        pitL:Utils.$('pitL').value,pitW:Utils.$('pitW').value,pitD:Utils.$('pitD').value,\
+        startDepthPct:Utils.$('startDepthPct').value,slopeUnit:Utils.$('slopeUnit').value,\
+        pipeDesc:Utils.$('pipeDesc').value,gostScale:Utils.$('gostScale').value,\
+        gostFormat:Utils.$('gostFormat').value,orgName:Utils.$('orgName').value,\
+        objName:Utils.$('objName').value,pipeCount:Utils.$('pipeCount').value,\
+        pipeOuterD:Utils.$('pipeOuterD').value,soilType:Utils.$('soilType').value,\
+        autoClearance:Utils.$('autoClearance').value,autoMaxSlope:Utils.$('autoMaxSlope').value,\
+        angleLimits:Utils.$('angleLimitsCheckbox').checked,autoOptimize:Utils.$('autoOptimize').checked\
+      \},\
+      rods:Array.from(document.querySelectorAll('#rodsContainer input')).map(i=>i.value),\
+      ground:Array.from(document.querySelectorAll('#tGround tbody tr')).map(tr=>(\{x:tr.querySelector('[data-field="x"]').value,z:tr.querySelector('[data-field="z"]').value,redz:tr.querySelector('[data-field="redz"]').value\})),\
+      utils:Array.from(document.querySelectorAll('#tUtils tbody tr')).map(tr=>(\{x:tr.querySelector('[data-field="x"]').value,type:tr.querySelector('[data-field="type"]').value,mat:tr.querySelector('[data-field="mat"]').value,d:tr.querySelector('[data-field="d"]').value,h:tr.querySelector('[data-field="h"]').value,elev:tr.querySelector('[data-field="elev"]').value,ref:tr.querySelector('[data-field="ref"]').value,id:tr.dataset.uid\})),\
+      stamp:State.stamp||\{\}\
+    \};\
+  \},\
+  saveProject()\{\
+    const data=IO._collectData();\
+    const blob=new Blob([JSON.stringify(data,null,2)],\{type:'application/json'\});\
+    const url=URL.createObjectURL(blob);\
+    const a=document.createElement('a');a.href=url;a.download='\uc0\u1055 \u1088 \u1086 \u1092 \u1080 \u1083 \u1100 _\u1043 \u1053 \u1041 _\u1087 \u1088 \u1086 \u1077 \u1082 \u1090 .json';\
+    document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);\
+    Utils.setStatus('\uc0\u1055 \u1088 \u1086 \u1077 \u1082 \u1090  \u1089 \u1086 \u1093 \u1088 \u1072 \u1085 \u1105 \u1085 ','ok');\
+  \},\
+  loadProject()\{\
+    const input=document.createElement('input');\
+    input.type='file';input.accept='.json,application/json';\
+    input.onchange=e=>\{\
+      const file=e.target.files[0];if(!file)return;\
+      const reader=new FileReader();\
+      reader.onload=ev=>\{try\{IO.applyProject(JSON.parse(ev.target.result));Utils.setStatus('\uc0\u1055 \u1088 \u1086 \u1077 \u1082 \u1090  \u1079 \u1072 \u1075 \u1088 \u1091 \u1078 \u1077 \u1085 ','ok');\}catch(err)\{alert('\u1054 \u1096 \u1080 \u1073 \u1082 \u1072  \u1079 \u1072 \u1075 \u1088 \u1091 \u1079 \u1082 \u1080 : '+err.message);\}\};\
+      reader.readAsText(file);\
+    \};\
+    input.click();\
+  \},\
+  applyProject(data)\{\
+    if(data.params)\{\
+      Object.keys(data.params).forEach(k=>\{\
+        const el=Utils.$(k);\
+        if(el)\{if(k==='angleLimits'||k==='autoOptimize')el.checked=!!data.params[k];else el.value=data.params[k];\}\
+      \});\
+      State.angleLimits=data.params.angleLimits!==undefined?!!data.params.angleLimits:true;\
+      State.autoOptimize=data.params.autoOptimize!==undefined?!!data.params.autoOptimize:true;\
+    \}\
+    document.getElementById('rodsContainer').innerHTML='';\
+    (data.rods||[]).forEach((v,i)=>\{const d=document.createElement('div');d.className='rod-box';d.innerHTML=`<label>\uc0\u8470 $\{i+1\}</label><input type="number" value="$\{v\}" step="0.01">`;document.getElementById('rodsContainer').appendChild(d);\});\
+    document.querySelector('#tGround tbody').innerHTML='';\
+    (data.ground||[]).forEach(g=>UI.addGroundRowRaw(g.x,g.z,g.redz,false));\
+    document.querySelector('#tUtils tbody').innerHTML='';\
+    (data.utils||[]).forEach(u=>UI.addUtilRowRaw(u.x,u.type,u.mat,u.d,u.h,u.elev,u.ref,u.id,false));\
+    State.stamp=data.stamp||\{\};Stamp.render();Calc.diameter();Stamp.updateScale();Actions.build();\
+  \},\
+  exportDXF()\{\
+    try\{\
+      if(!State.rods.length)\{alert('\uc0\u1057 \u1085 \u1072 \u1095 \u1072 \u1083 \u1072  \u1087 \u1086 \u1089 \u1090 \u1088 \u1086 \u1081 \u1090 \u1077  \u1087 \u1088 \u1086 \u1092 \u1080 \u1083 \u1100 !');return;\}\
+      const rods=State.rods,groundPts=State.groundPts,utils=State.utils;\
+      const totalLength=State.totalLength,pitL=State.pitL,pitD=State.pitD;\
+      const pipeD=State.pipeD>0?State.pipeD:0.110;\
+      let dxf="0\\nSECTION\\n2\\nHEADER\\n9\\n$ACADVER\\n1\\nAC1021\\n9\\n$DWGCODEPAGE\\n3\\nUTF-8\\n0\\nENDSEC\\n0\\nSECTION\\n2\\nTABLES\\n0\\nTABLE\\n2\\nLAYER\\n70\\n6\\n";\
+      [\{n:"0",c:7\},\{n:"RELIEF",c:3\},\{n:"PROJECT",c:1\},\{n:"BORE",c:5\},\{n:"UTILS",c:1\},\{n:"TEXT",c:7\}].forEach(l=>\{dxf+=`0\\nLAYER\\n2\\n$\{l.n\}\\n70\\n0\\n62\\n$\{l.c\}\\n6\\nCONTINUOUS\\n`;\});\
+      dxf+="0\\nENDTAB\\n0\\nENDSEC\\n0\\nSECTION\\n2\\nENTITIES\\n";\
+      const ln=(ly,x1,y1,x2,y2)=>\{dxf+=`0\\nLINE\\n8\\n$\{ly\}\\n10\\n$\{x1.toFixed(3)\}\\n20\\n$\{y1.toFixed(3)\}\\n30\\n0.0\\n11\\n$\{x2.toFixed(3)\}\\n21\\n$\{y2.toFixed(3)\}\\n31\\n0.0\\n`;\};\
+      const ci=(ly,x,y,r)=>\{dxf+=`0\\nCIRCLE\\n8\\n$\{ly\}\\n10\\n$\{x.toFixed(3)\}\\n20\\n$\{y.toFixed(3)\}\\n30\\n0.0\\n40\\n$\{r.toFixed(3)\}\\n`;\};\
+      const tx=(ly,x,y,h,t)=>\{const c=String(t).replace(/[\\r\\n]/g,' ').replace(/[^\\x20-\\x7E\\u0400-\\u04FF]/g,'');dxf+=`0\\nTEXT\\n8\\n$\{ly\}\\n10\\n$\{x.toFixed(3)\}\\n20\\n$\{y.toFixed(3)\}\\n30\\n0.0\\n40\\n$\{h\}\\n1\\n$\{c\}\\n`;\};\
+      for(let i=0;i<groundPts.length-1;i++)ln("RELIEF",groundPts[i].x,groundPts[i].z,groundPts[i+1].x,groundPts[i+1].z);\
+      for(let i=0;i<groundPts.length-1;i++)ln("PROJECT",groundPts[i].x,groundPts[i].redZ,groundPts[i+1].x,groundPts[i+1].redZ);\
+      ln("RELIEF",0,groundPts[0].z,0,groundPts[0].z-pitD);\
+      ln("RELIEF",0,groundPts[0].z-pitD,pitL,groundPts[0].z-pitD);\
+      ln("RELIEF",pitL,groundPts[0].z-pitD,pitL,groundPts[0].z);\
+      const gE=groundPts[groundPts.length-1].z;\
+      ln("RELIEF",totalLength-pitL,gE,totalLength-pitL,gE-pitD);\
+      ln("RELIEF",totalLength-pitL,gE-pitD,totalLength,gE-pitD);\
+      ln("RELIEF",totalLength,gE-pitD,totalLength,gE);\
+      for(let i=0;i<rods.length-1;i++)\{\
+        ln("BORE",rods[i].x,rods[i].z,rods[i+1].x,rods[i+1].z);\
+        ln("BORE",rods[i].x,rods[i].z+pipeD/2,rods[i+1].x,rods[i+1].z+pipeD/2);\
+        ln("BORE",rods[i].x,rods[i].z-pipeD/2,rods[i+1].x,rods[i+1].z-pipeD/2);\
+      \}\
+      utils.forEach(u=>\{\
+        if(u.h>0)\{\
+          const hw=u.d/2,hh=u.h/2;\
+          ln("UTILS",u.x-hw,u.centerZ-hh,u.x+hw,u.centerZ-hh);\
+          ln("UTILS",u.x+hw,u.centerZ-hh,u.x+hw,u.centerZ+hh);\
+          ln("UTILS",u.x+hw,u.centerZ+hh,u.x-hw,u.centerZ+hh);\
+          ln("UTILS",u.x-hw,u.centerZ+hh,u.x-hw,u.centerZ-hh);\
+        \}else ci("UTILS",u.x,u.centerZ,u.d/2);\
+        const rt=u.ref==='bottom'?'\uc0\u1083 \u1086 \u1090 \u1086 \u1082 ':u.ref==='top'?'\u1074 \u1077 \u1088 \u1093 ':'\u1086 \u1089 \u1100 ';\
+        const sz=u.h>0?`$\{(u.d*1000).toFixed(0)\}x$\{(u.h*1000).toFixed(0)\}`:`D=$\{(u.d*1000).toFixed(0)\}`;\
+        tx("TEXT",u.x+2,u.centerZ+2,0.25,`$\{u.type\} $\{u.mat\} $\{sz\} (\uc0\u1086 \u1090 \u1084 . $\{u.elev.toFixed(2)\} $\{rt\})`);\
+      \});\
+      rods.forEach((r,i)=>\{if(i>0&&i<rods.length-1)\{ci("BORE",r.x,r.z,0.1);tx("TEXT",r.x+0.2,r.z+0.5,0.25,`#$\{r.num\}`);\}\});\
+      groundPts.forEach(p=>tx("TEXT",p.x,p.z+0.5,0.25,`H=$\{p.z.toFixed(2)\}`));\
+      dxf+="0\\nENDSEC\\n0\\nEOF\\n";\
+      const blob=new Blob([dxf],\{type:"application/dxf"\});\
+      const url=URL.createObjectURL(blob);\
+      const a=document.createElement("a");a.href=url;a.download="\uc0\u1055 \u1088 \u1086 \u1092 \u1080 \u1083 \u1100 _\u1043 \u1053 \u1041 .dxf";\
+      document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);\
+      Utils.setStatus('DXF \uc0\u1089 \u1086 \u1093 \u1088 \u1072 \u1085 \u1105 \u1085 ','ok');\
+    \}catch(e)\{alert('\uc0\u1054 \u1096 \u1080 \u1073 \u1082 \u1072  DXF: '+e.message);\}\
+  \},\
+  exportPNG()\{\
+    try\{\
+      const canvas=Utils.$('c');\
+      if(!canvas.width)\{alert('\uc0\u1057 \u1085 \u1072 \u1095 \u1072 \u1083 \u1072  \u1087 \u1086 \u1089 \u1090 \u1088 \u1086 \u1081 \u1090 \u1077  \u1087 \u1088 \u1086 \u1092 \u1080 \u1083 \u1100 ');return;\}\
+      canvas.toBlob(blob=>\{\
+        const url=URL.createObjectURL(blob);\
+        const a=document.createElement('a');a.href=url;a.download='\uc0\u1055 \u1088 \u1086 \u1092 \u1080 \u1083 \u1100 _\u1043 \u1053 \u1041 .png';\
+        document.body.appendChild(a);a.click();document.body.removeChild(a);URL.revokeObjectURL(url);\
+        Utils.setStatus('PNG \uc0\u1089 \u1086 \u1093 \u1088 \u1072 \u1085 \u1105 \u1085 ','ok');\
+      \},'image/png');\
+    \}catch(e)\{alert('\uc0\u1054 \u1096 \u1080 \u1073 \u1082 \u1072  PNG: '+e.message);\}\
+  \}\
+\};\
+\
+/* ========== EVENTS ========== */\
+const Events = \{\
+  bindKeyboard()\{\
+    document.addEventListener('keydown',e=>\{\
+      if(e.target.matches('input, textarea, select, [contenteditable="true"]'))return;\
+      if(e.ctrlKey||e.metaKey)\{\
+        if(e.key==='z')\{e.preventDefault();Actions.undo();\}\
+        else if(e.key==='y')\{e.preventDefault();Actions.redo();\}\
+        else if(e.key==='s')\{e.preventDefault();IO.saveProject();\}\
+        else if(e.key==='o')\{e.preventDefault();IO.loadProject();\}\
+      \}else\{\
+        if(e.key==='f'||e.key==='F')\{e.preventDefault();UI.zoomFit();\}\
+        else if(e.key==='Escape')\{if(Utils.$('rulerCheckbox').checked)UI.clearRuler();\}\
+      \}\
+    \});\
+    ['gpX','gpZ','gpRedZ'].forEach(id=>\{\
+      const el=Utils.$(id);if(!el)return;\
+      el.addEventListener('keydown',ev=>\{\
+        if(ev.key==='Enter')\{ev.preventDefault();Actions.confirmGroundPoint();\}\
+        else if(ev.key==='Escape')\{ev.preventDefault();Actions.cancelGroundPoint();\}\
+      \});\
+    \});\
+  \},\
+  onModeChange(id)\{\
+    const el=Utils.$(id),active=el.checked,t=el.closest('.toggle');\
+    if(t)t.classList.toggle('active',active);\
+    if(active)\{\
+      if(id==='rulerCheckbox')\{\
+        Utils.$('groundEditCheckbox').checked=false;\
+        Utils.$('drawModeCheckbox').checked=false;\
+        Utils.$('groundEditCheckbox').closest('.toggle').classList.remove('active');\
+        Utils.$('drawModeCheckbox').closest('.toggle').classList.remove('active');\
+      \}else\{\
+        Utils.$('rulerCheckbox').checked=false;\
+        Utils.$('rulerCheckbox').closest('.toggle').classList.remove('active');\
+        UI.clearRuler();\
+      \}\
+      UI.updateRulerDisplay();\
+      Utils.setModeHint(id==='rulerCheckbox'?'\uc0\u1051 \u1080 \u1085 \u1077 \u1081 \u1082 \u1072 ':id==='groundEditCheckbox'?'\u1056 \u1077 \u1083 \u1100 \u1077 \u1092 ':'\u1056 \u1080 \u1089 \u1086 \u1074 \u1072 \u1085 \u1080 \u1077 ');\
+    \}else Utils.setModeHint('\uc0\u1043 \u1086 \u1090 \u1086 \u1074 ');\
+  \},\
+  bindCanvas()\{\
+    const canvas=Utils.$('c');\
+    canvas.addEventListener('mousedown',e=>Events.onMouseDown(e));\
+    canvas.addEventListener('mousemove',e=>Events.onMouseMove(e));\
+    canvas.addEventListener('mouseup',()=>Events.onMouseUp());\
+    canvas.addEventListener('mouseleave',()=>Events.onMouseLeave());\
+    canvas.addEventListener('click',e=>Events.onClick(e));\
+    canvas.addEventListener('contextmenu',e=>Events.onContextMenu(e));\
+    canvas.addEventListener('wheel',e=>Events.onWheel(e),\{passive:false\});\
+    document.addEventListener('mousedown',e=>\{\
+      const p=Utils.$('groundPopup');\
+      if(!p.classList.contains('open'))return;\
+      if(p.contains(e.target)||canvas.contains(e.target))return;\
+      p.classList.remove('open');\
+      State.pendingGroundPoint=null;\
+    \});\
+  \},\
+  getCoords(e)\{\
+    const rect=Utils.$('c').getBoundingClientRect();\
+    return \{lx:(e.clientX-rect.left)/State.zoom,ly:(e.clientY-rect.top)/State.zoom\};\
+  \},\
+  onMouseDown(e)\{\
+    if(Utils.$('rulerCheckbox').checked)return;\
+    const \{lx,ly\}=Events.getCoords(e);\
+    const idx=Geometry.hitRod(lx,ly,State.rods,State.mapX,State.mapY);\
+    if(idx>=0)\{\
+      State.draggedNodeIndex=idx;State.startMouseY=ly;State.startNodeZ=State.rods[idx].z;\
+      if(idx>0)\{State.startRodZ=State.rods[idx-1].z;State.startRodLen=State.rods[idx].len;\}\
+      State.historyPaused=true;\
+      return;\
+    \}\
+    if(Utils.$('groundEditCheckbox').checked)\{\
+      const gi=Geometry.hitGround(lx,ly,State.groundPts,State.mapX,State.mapY);\
+      if(gi>=0)\{State.draggedGroundIndex=gi;State.startMouseY=ly;State.startGroundZ=State.groundPts[gi].z;State.historyPaused=true;return;\}\
+    \}\
+    if(!Utils.$('drawModeCheckbox').checked)\{\
+      const u=Geometry.hitUtil(lx,ly,State.utils,State.mapX,State.mapY);\
+      if(u)\{\
+        State.draggedUtilId=u.uid;State.startUtilX=u.x;State.startUtilZ=u.centerZ;\
+        State.startUtilMouseX=lx;State.startUtilMouseY=ly;\
+        State.draggedUtilRow=document.querySelector(`#tUtils tbody tr[data-uid="$\{u.uid\}"]`);\
+        Utils.$('c').style.cursor='grabbing';\
+        State.historyPaused=true;\
+      \}\
+    \}\
+  \},\
+  onMouseMove(e)\{\
+    const \{lx,ly\}=Events.getCoords(e);\
+    if(State.invMapX&&State.invMapY)\{\
+      const wx=State.invMapX(lx),wz=State.invMapY(ly);\
+      const c=Utils.$('statusCoords');if(c)c.textContent=`X: $\{wx.toFixed(2)\} \uc0\u1084 , Z: $\{wz.toFixed(2)\} \u1084 `;\
+    \}\
+    if(Utils.$('rulerCheckbox').checked)\{\
+      if(State.rulerStart&&!State.rulerEnd)\{\
+        const sn=Geometry.snap(lx,ly,State.mapX,State.mapY,State.invMapX,State.invMapY,State.rods,State.groundPts,State.zoom);\
+        if(!State.rulerMouse||Math.abs(State.rulerMouse.x-sn.x)>1e-4||Math.abs(State.rulerMouse.z-sn.z)>1e-4)\{State.rulerMouse=sn;Actions.build(true);\}\
+      \}\
+      Utils.$('c').style.cursor='crosshair';return;\
+    \}\
+    if(State.draggedUtilRow)\{\
+      const dx=(lx-State.startUtilMouseX)/State.pxPerMeter;\
+      const dy=(State.startUtilMouseY-ly)/State.pxPerMeter;\
+      const newX=Utils.clamp(State.startUtilX+dx,0,State.totalLength);\
+      const newCenterZ=State.startUtilZ+dy;\
+      const dVal=Utils.num(State.draggedUtilRow.querySelector('[data-field="d"]').value,300)/1000;\
+      const hVal=Utils.num(State.draggedUtilRow.querySelector('[data-field="h"]').value,0)/1000||0;\
+      const size=hVal>0?hVal:dVal;\
+      const ref=State.draggedUtilRow.querySelector('[data-field="ref"]').value;\
+      let newElev=newCenterZ;\
+      if(ref==='bottom')newElev=newCenterZ-size/2;\
+      else if(ref==='top')newElev=newCenterZ+size/2;\
+      State.draggedUtilRow.querySelector('[data-field="x"]').value=newX.toFixed(2);\
+      State.draggedUtilRow.querySelector('[data-field="elev"]').value=newElev.toFixed(2);\
+      Actions.build(true);return;\
+    \}\
+    if(State.draggedGroundIndex!==null)\{\
+      const dz=(State.startMouseY-ly)/State.pxPerMeter;\
+      const nz=State.startGroundZ+dz;\
+      const rows=document.querySelectorAll('#tGround tbody tr');\
+      if(rows[State.draggedGroundIndex])\{\
+        rows[State.draggedGroundIndex].querySelector('[data-field="z"]').value=nz.toFixed(2);\
+        rows[State.draggedGroundIndex].querySelector('[data-field="redz"]').value=nz.toFixed(2);\
+      \}\
+      Actions.build(true);return;\
+    \}\
+    if(State.draggedNodeIndex!==null)\{\
+      const dz=(State.startMouseY-ly)/State.pxPerMeter;\
+      const nz=State.startNodeZ+dz;\
+      const dzRod=nz-State.startRodZ;\
+      let sinA=Utils.clamp(dzRod/State.startRodLen,-0.9,0.9);\
+      const angRad=Math.asin(sinA);\
+      let angDeg=angRad*180/Math.PI,pct=Math.tan(angRad)*100;\
+      if(State.angleLimits)\{\
+        const idx=State.draggedNodeIndex;\
+        const isFirst=idx===1,isLast=idx===State.rods.length-1;\
+        let clamped=angDeg;\
+        if(isFirst&&clamped>State.maxEntryAngle)clamped=State.maxEntryAngle;\
+        if(isLast&&clamped>State.maxExitAngle)clamped=State.maxExitAngle;\
+        if(idx>1&&State.rods[idx-1])\{\
+          const prevDeg=Geometry.rodAngleDeg(State.rods[idx-1]);\
+          const diff=clamped-prevDeg;\
+          if(Math.abs(diff)>State.maxBendAngle)clamped=prevDeg+Math.sign(diff)*State.maxBendAngle;\
+        \}\
+        if(Math.abs(clamped-angDeg)>1e-6)\{\
+          angDeg=clamped;pct=Math.tan(angDeg*Math.PI/180)*100;\
+          Utils.setStatus(`\uc0\u1059 \u1075 \u1086 \u1083  \u1079 \u1072 \u1078 \u1072 \u1090 : $\{angDeg.toFixed(1)\}\'b0`,'warn');\
+        \}\
+      \}\
+      const unit=State.slopeUnit;\
+      const inputs=document.querySelectorAll('#rodsContainer input');\
+      if(inputs[State.draggedNodeIndex-1])inputs[State.draggedNodeIndex-1].value=unit==='pct'?pct.toFixed(2):angDeg.toFixed(2);\
+      Actions.build(true);return;\
+    \}\
+    let cursor='default';\
+    if(Geometry.hitRod(lx,ly,State.rods,State.mapX,State.mapY)>=0)cursor='ns-resize';\
+    else if(Utils.$('groundEditCheckbox').checked&&Geometry.hitGround(lx,ly,State.groundPts,State.mapX,State.mapY)>=0)cursor='ns-resize';\
+    else if(!Utils.$('drawModeCheckbox').checked&&Geometry.hitUtil(lx,ly,State.utils,State.mapX,State.mapY))cursor='move';\
+    else if(Utils.$('drawModeCheckbox').checked||Utils.$('groundEditCheckbox').checked)cursor='crosshair';\
+    Utils.$('c').style.cursor=cursor;\
+  \},\
+  onMouseUp()\{\
+    if(State.historyPaused)State.historyPaused=false;\
+    if(State.draggedUtilRow)\{State.draggedUtilRow=null;State.draggedUtilId=null;Actions.build(false);\}\
+    if(State.draggedNodeIndex!==null)\{State.draggedNodeIndex=null;Actions.build(false);\}\
+    if(State.draggedGroundIndex!==null)\{State.draggedGroundIndex=null;Actions.build(false);\}\
+  \},\
+  onMouseLeave()\{\
+    Events.onMouseUp();\
+    const c=Utils.$('statusCoords');if(c)c.textContent='X: \'97, Z: \'97';\
+  \},\
+  onClick(e)\{\
+    if(State.draggedNodeIndex!==null||State.draggedGroundIndex!==null)return;\
+    const \{lx,ly\}=Events.getCoords(e);\
+    if(Utils.$('rulerCheckbox').checked)\{\
+      if(!State.invMapX)return;\
+      const sn=Geometry.snap(lx,ly,State.mapX,State.mapY,State.invMapX,State.invMapY,State.rods,State.groundPts,State.zoom);\
+      if(!State.rulerStart||State.rulerEnd)\{State.rulerStart=sn;State.rulerEnd=null;State.rulerMouse=sn;\}\
+      else State.rulerEnd=sn;\
+      UI.updateRulerDisplay();Actions.build(true);return;\
+    \}\
+    if(Utils.$('groundEditCheckbox').checked)\{\
+      if(!State.invMapX)return;\
+      if(Geometry.hitUtil(lx,ly,State.utils,State.mapX,State.mapY))return;\
+      if(Geometry.hitGround(lx,ly,State.groundPts,State.mapX,State.mapY)>=0)return;\
+      const wx=State.invMapX(lx),wz=State.invMapY(ly);\
+      if(wx>=0&&wx<=State.totalLength)\{\
+        const p=Utils.$('groundPopup');\
+        p.classList.add('open');\
+        Utils.$('gpX').value=wx.toFixed(1);\
+        Utils.$('gpZ').value=wz.toFixed(2);\
+        Utils.$('gpRedZ').value=wz.toFixed(2);\
+        const r=p.getBoundingClientRect();\
+        let L=e.clientX+12,T=e.clientY-r.height/2;\
+        if(L+r.width>window.innerWidth-10)L=window.innerWidth-r.width-10;\
+        if(T+r.height>window.innerHeight-10)T=window.innerHeight-r.height-10;\
+        if(T<10)T=10;if(L<10)L=10;\
+        p.style.left=L+'px';p.style.top=T+'px';\
+        State.pendingGroundPoint=\{wx,wz\};\
+        setTimeout(()=>\{const z=Utils.$('gpZ');z.focus();z.select();\},30);\
+      \}\
+      return;\
+    \}\
+    if(Utils.$('drawModeCheckbox').checked)\{\
+      if(!State.rods.length||!State.invMapX)return;\
+      const PAD=State.PAD;\
+      if(lx<PAD.left||lx>State.baseWidth-PAD.right||ly<PAD.top-30||ly>State.baseHeight-PAD.bottom)return;\
+      const tx=State.invMapX(lx),tz=State.invMapY(ly);\
+      const last=State.rods[State.rods.length-1];\
+      if(tx<=last.x+0.1)\{Utils.setStatus('\uc0\u1050 \u1083 \u1080 \u1082 \u1085 \u1080 \u1090 \u1077  \u1087 \u1088 \u1072 \u1074 \u1077 \u1077 ','warn');return;\}\
+      const dx=tx-last.x,dz=tz-last.z;\
+      const ang=Math.atan2(dz,dx);\
+      let nv=State.slopeUnit==='pct'?Math.tan(ang)*100:ang*180/Math.PI;\
+      if(State.angleLimits)\{\
+        const prevDeg=Geometry.rodAngleDeg(last);\
+        const newDeg=ang*180/Math.PI;\
+        const diff=newDeg-prevDeg;\
+        let clampedDeg=newDeg;\
+        if(Math.abs(diff)>State.maxBendAngle)clampedDeg=prevDeg+Math.sign(diff)*State.maxBendAngle;\
+        if(State.rods.length===1&&clampedDeg>State.maxEntryAngle)clampedDeg=State.maxEntryAngle;\
+        nv=State.slopeUnit==='pct'?Math.tan(clampedDeg*Math.PI/180)*100:clampedDeg;\
+      \}\
+      UI.addRod(nv.toFixed(2));\
+    \}\
+  \},\
+  onContextMenu(e)\{\
+    if(Utils.$('rulerCheckbox').checked)\{e.preventDefault();UI.clearRuler();return;\}\
+    if(!Utils.$('groundEditCheckbox').checked)return;\
+    const \{lx,ly\}=Events.getCoords(e);\
+    const gi=Geometry.hitGround(lx,ly,State.groundPts,State.mapX,State.mapY);\
+    if(gi>=0)\{\
+      e.preventDefault();\
+      const rows=document.querySelectorAll('#tGround tbody tr');\
+      if(rows[gi])\{rows[gi].remove();Actions.build();\}\
+    \}\
+  \},\
+  onWheel(e)\{\
+    if(e.ctrlKey||e.metaKey)\{e.preventDefault();if(e.deltaY<0)UI.zoomIn();else UI.zoomOut();\}\
+  \}\
+\};\
+\
+/* ========== BOOTSTRAP ========== */\
+function initDefaults()\{\
+  document.getElementById('rodsContainer').innerHTML='';\
+  document.querySelector('#tGround tbody').innerHTML='';\
+  UI.addGroundRowRaw(0,133.680,133.680,false);\
+  UI.addGroundRowRaw(12.4,133.730,133.800,false);\
+  UI.addGroundRowRaw(24.6,135.420,135.400,false);\
+  UI.addGroundRowRaw(36.7,135.391,135.391,false);\
+  UI.addGroundRowRaw(46.0,136.690,136.690,false);\
+  UI.addGroundRowRaw(105.5,136.690,136.690,false);\
+  document.querySelector('#tUtils tbody').innerHTML='';\
+  UI.addUtilRowRaw(15,'\uc0\u1050 \u1072 \u1085 \u1072 \u1083 \u1080 \u1079 \u1072 \u1094 \u1080 \u1103 ','\u1046 .\u1041 .',700,0,133.00,'top',null,false);\
+  UI.addUtilRowRaw(21.6,'\uc0\u1043 \u1072 \u1079 \u1086 \u1087 \u1088 \u1086 \u1074 \u1086 \u1076 ','\u1089 \u1090 \u1072 \u1083 \u1100 ',300,0,132.50,'bottom',null,false);\
+  UI.addUtilRowRaw(30,'\uc0\u1043 \u1072 \u1079 \u1086 \u1087 \u1088 \u1086 \u1074 \u1086 \u1076 ','\u1089 \u1090 \u1072 \u1083 \u1100 ',150,0,132.20,'top',null,false);\
+  UI.addUtilRowRaw(45,'\uc0\u1058 \u1077 \u1087 \u1083 \u1086 \u1089 \u1077 \u1090 \u1100 ','\u1082 \u1072 \u1085 \u1072 \u1083 ',1900,1500,120.33,'bottom',null,false);\
+  UI.addUtilRowRaw(60,'\uc0\u1058 \u1077 \u1087 \u1083 \u1086 \u1089 \u1077 \u1090 \u1100 ','\u1090 \u1088 \u1091 \u1073 \u1072 ',300,0,120.33,'bottom',null,false);\
+  Calc.diameter();\
+  Stamp.updateScale();\
+\}\
+\
+function boot()\{\
+  UI.init();\
+  Events.bindCanvas();\
+  Stamp.bindEditing();\
+  // \uc0\u1055 \u1099 \u1090 \u1072 \u1077 \u1084 \u1089 \u1103  \u1074 \u1086 \u1089 \u1089 \u1090 \u1072 \u1085 \u1086 \u1074 \u1080 \u1090 \u1100  \u1072 \u1074 \u1090 \u1086 \u1089 \u1086 \u1093 \u1088 \u1072 \u1085 \u1077 \u1085 \u1080 \u1077 , \u1077 \u1089 \u1083 \u1080  \u1077 \u1089 \u1090 \u1100 \
+  const saved=AutoSave.load();\
+  if(saved&&saved.params)\{\
+    try\{\
+      UI.applyFormat();\
+      IO.applyProject(saved);\
+      Utils.setStatus('\uc0\u1042 \u1086 \u1089 \u1089 \u1090 \u1072 \u1085 \u1086 \u1074 \u1083 \u1077 \u1085  \u1087 \u1086 \u1089 \u1083 \u1077 \u1076 \u1085 \u1080 \u1081  \u1087 \u1088 \u1086 \u1077 \u1082 \u1090 ','ok');\
+      return;\
+    \}catch(e)\{console.warn('Autosave restore failed:',e);\}\
+  \}\
+  initDefaults();\
+  if(Utils.$('angleLimitsCheckbox'))State.angleLimits=Utils.$('angleLimitsCheckbox').checked;\
+  if(Utils.$('autoOptimize'))State.autoOptimize=Utils.$('autoOptimize').checked;\
+  try\{Actions._autoBuildImpl();\}\
+  catch(e)\{console.error('auto-build failed:',e);Actions.build();\}\
+  UI.applyFormat();\
+  History.push();\
+  AutoSave.start();\
+  Utils.setStatus('\uc0\u1043 \u1086 \u1090 \u1086 \u1074 ');\
+\}\
+\
+window.addEventListener('DOMContentLoaded',boot);\
+</script>\
+</body>\
+</html>}
